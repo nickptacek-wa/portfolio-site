@@ -1,0 +1,201 @@
+/* Case study dark theme.
+   Loaded after style.css, on this page only — re-declaring the same
+   custom property names with dark values means every shared component
+   (header, buttons, cards, grid) re-colors itself automatically with
+   no duplicated component CSS. Home/about never load this file, so
+   they keep the cream theme untouched. */
+:root {
+  --color-bg: #0c0b0f;
+  --color-card: #17151c;
+  --color-thumb: #211f28;
+  --color-text: #f5f3f7;
+  --color-muted: #a39dae;
+  --color-border: rgba(245, 243, 247, 0.1);
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* Case-study-only layout: hero glow, opportunity/discovery/result
+   sections. Kept out of style.css since no other page uses them. */
+
+.cs-hero {
+  position: relative;
+  padding: 160px 0 100px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cs-hero-glow {
+  /* Default rest position (roughly the old fixed placement) — overridden
+     in px by the mouse-tracking script in main.js once the pointer moves
+     over the hero; falls back to this when JS is unavailable. */
+  --glow-x: 50%;
+  --glow-y: 100px;
+
+  position: absolute;
+  top: var(--glow-y);
+  left: var(--glow-x);
+  transform: translate(-50%, -50%);
+  width: 920px;
+  height: 520px;
+  background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.35), rgba(139, 92, 246, 0) 70%);
+  filter: blur(70px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cs-hero .container {
+  position: relative;
+  z-index: 1;
+}
+
+.cs-hero-heading {
+  font-size: 56px;
+  font-weight: 700;
+  margin: var(--space-md) 0 0;
+}
+
+.cs-section {
+  padding: var(--space-xl) 0;
+}
+
+.cs-heading {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 var(--space-md);
+}
+
+.cs-heading-center {
+  text-align: center;
+}
+
+.cs-subtext {
+  font-size: 1.05rem;
+}
+
+.cs-subtext-center {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto var(--space-lg);
+}
+
+/* Opportunity */
+
+.cs-opportunity-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-xl);
+  align-items: start;
+}
+
+.cs-tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.cs-tag-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 600;
+}
+
+.cs-tag-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--color-thumb);
+  flex-shrink: 0;
+}
+
+.cs-tag-icon svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--color-text);
+}
+
+/* Opportunity in action */
+
+.cs-visual-placeholder {
+  background: var(--color-thumb);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 16 / 9;
+  margin-top: var(--space-lg);
+}
+
+/* Discovery + definition */
+
+.cs-discovery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+.cs-discovery-card {
+  background: var(--color-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.cs-discovery-card-image {
+  background: var(--color-thumb);
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-lg);
+}
+
+.cs-discovery-card-title {
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+
+.cs-discovery-card-desc {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Result */
+
+.cs-result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+.cs-result-image {
+  background: var(--color-thumb);
+  border-radius: var(--radius-lg);
+  aspect-ratio: 3 / 4;
+}
+
+@media (max-width: 768px) {
+  .cs-opportunity-grid,
+  .cs-discovery-grid,
+  .cs-result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cs-hero {
+    padding: 120px 0 72px;
+  }
+
+  .cs-hero-heading {
+    font-size: 36px;
+  }
+
+  .cs-heading {
+    font-size: 26px;
+  }
+}

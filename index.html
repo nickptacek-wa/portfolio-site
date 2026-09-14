@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nick Ptacek — Designer Portfolio</title>
+  <meta name="description" content="Portfolio of Nick Ptacek, a visual and product designer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">Nick Ptacek</a>
+      <nav class="nav">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span>
+        </button>
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="#work" id="navWorkLink">Work</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-heading"><span class="hero-heading-bold">Senior Product Designer</span><br>from Seattle building digital<br>experiences for people</h1>
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-solid" id="viewWorkLink">View my work</a>
+          <a href="about.html" class="btn btn-outline">About me</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="featured-work">
+      <div class="container">
+        <p class="section-label">Featured work</p>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-thumb" aria-hidden="true"></div>
+            <h3 class="work-title">An on-the-go mobile experience for Sales Reps</h3>
+            <p class="work-tags">Design Strategy, UX/UI, Art Direction, Sprint Lead</p>
+            <a href="case-study-sales-reps.html" class="btn btn-pill-small">View case study</a>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb" aria-hidden="true"></div>
+            <h3 class="work-title">Reimagining notifications in Outreach</h3>
+            <p class="work-tags">Design Strategy, UX/UI, Art Direction, Sprint Lead</p>
+            <a href="#" class="btn btn-pill-small">View case study</a>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb" aria-hidden="true"></div>
+            <h3 class="work-title">AI-powered summaries for meetings</h3>
+            <p class="work-tags">Design Strategy, UX/UI, Art Direction, Sprint Lead</p>
+            <a href="#" class="btn btn-pill-small">View case study</a>
+          </article>
+          <article class="work-card">
+            <div class="work-thumb" aria-hidden="true"></div>
+            <h3 class="work-title">Coaching with AI tools lorem ipsum</h3>
+            <p class="work-tags">Design Strategy, UX/UI, Art Direction, Sprint Lead</p>
+            <a href="#" class="btn btn-pill-small">View case study</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Nick Ptacek. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
