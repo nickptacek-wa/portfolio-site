@@ -102,3 +102,42 @@ if (csHero && csHeroGlow && !prefersReducedMotion) {
     startLoop();
   });
 }
+
+// Case study hero mockup: a scroll-tied parallax where the combined phone
+// graphic drifts upward at a speed set by data-parallax, staying fully
+// opaque until the hero itself scrolls out of the viewport (clipped there
+// by .cs-hero's overflow: hidden) rather than fading out early. Done with
+// a scroll listener rather than CSS-only scroll-driven animations
+// (animation-timeline: view()) because that API still isn't supported in
+// every browser this site needs to run in, and a listener makes it simple
+// to tie the travel distance to the hero's own (responsive) height rather
+// than a fixed viewport fraction. Selecting by class (not id) so this
+// still scales cleanly if a second parallax layer is ever added back.
+const csHeroMockups = document.querySelectorAll('.cs-hero-mockup');
+
+if (csHero && csHeroMockups.length && !prefersReducedMotion) {
+  const MAX_TRAVEL = 140; // px the fastest layer can travel over the scroll range
+  let ticking = false;
+
+  function updateMockupParallax() {
+    ticking = false;
+    const heroHeight = csHero.offsetHeight;
+    const progress = Math.min(1, Math.max(0, window.scrollY / heroHeight));
+
+    csHeroMockups.forEach((mockup) => {
+      const speed = parseFloat(mockup.dataset.parallax) || 0.5;
+      mockup.style.setProperty('--parallax-y', `${-progress * speed * MAX_TRAVEL}px`);
+    });
+  }
+
+  function requestMockupParallaxUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateMockupParallax);
+    }
+  }
+
+  window.addEventListener('scroll', requestMockupParallaxUpdate, { passive: true });
+  window.addEventListener('resize', requestMockupParallaxUpdate);
+  updateMockupParallax();
+}

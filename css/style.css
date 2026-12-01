@@ -25,6 +25,40 @@
   /* DM Sans everywhere, falling back to the system stack if the
      Google Fonts request fails or hasn't loaded yet */
   --font-base: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Type scale. Every font-size, font-weight and line-height on the site
+     should reference one of these rather than a literal value or the
+     browser's UA-stylesheet defaults (h1–h3 sizes/weight, body font-size,
+     etc). Sizes are named by role, not just by heading level, since the
+     same visual size can apply to more than one tag (e.g. .about-heading
+     is an <h1> but reads at --font-size-h2). Weights are limited to the
+     four DM Sans weights actually loaded (see the Google Fonts link in
+     each page's <head>). */
+  --font-size-xs: 0.8125rem;   /* 13px — micro labels (section-label) */
+  --font-size-sm: 0.875rem;    /* 14px — meta/support text (tags, card copy, footer, pill button) */
+  --font-size-body: 1rem;      /* 16px — base paragraph/body copy, nav links */
+  --font-size-md: 1.125rem;    /* 18px — lead paragraphs, logo */
+  --font-size-h3: 1.25rem;     /* 20px — card titles */
+  --font-size-h2: 2rem;        /* 32px — section headings */
+  --font-size-h2-sm: 1.625rem; /* 26px — section headings, mobile */
+  --font-size-h1: 2.75rem;     /* 44px — hero headings */
+  --font-size-h1-sm: 2rem;     /* 32px — hero headings, mobile */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;   /* headings */
+  --line-height-snug: 1.4;    /* short single-line UI text: nav, buttons, labels, tags */
+  --line-height-normal: 1.5;  /* body copy, wrapping paragraphs */
+}
+
+/* Explicit root size rather than an unstated browser default — 100% still
+   resolves to 16px in virtually every browser, but leaves user/browser
+   zoom and accessibility font-size settings intact. */
+html {
+  font-size: 100%;
 }
 
 @media (max-width: 768px) {
@@ -49,17 +83,27 @@ html {
 body {
   margin: 0;
   font-family: var(--font-base);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
   color: var(--color-text);
   background: var(--color-bg);
-  line-height: 1.5;
 }
 
+/* Base layer for every heading tag — always overridden by a page-specific
+   class below, but kept explicit (not just the browser's 2em/1.5em/1.17em
+   bold UA defaults) so nothing renders unstyled if a class is ever missed. */
 h1, h2, h3 {
-  line-height: 1.2;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
   margin: 0 0 var(--space-md);
 }
 
 p {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
   margin: 0 0 var(--space-md);
   color: var(--color-muted);
 }
@@ -99,8 +143,9 @@ a {
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
   color: var(--color-text);
 }
 
@@ -113,8 +158,10 @@ a {
 }
 
 .nav-list a {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
   color: var(--color-text);
-  font-weight: 500;
 }
 
 .nav-list a:hover {
@@ -159,13 +206,14 @@ a {
 }
 
 .hero-heading {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
   margin: 0 auto var(--space-lg);
-  font-size: 44px;
-  font-weight: 400;
 }
 
 .hero-heading-bold {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
 }
 
 .hero-actions {
@@ -181,7 +229,9 @@ a {
   display: inline-block;
   padding: 0.85rem 1.75rem;
   border-radius: var(--radius-pill);
-  font-weight: 600;
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
   border: 1.5px solid transparent;
 }
 
@@ -211,8 +261,9 @@ a {
   border-radius: var(--radius-pill);
   border: 1.5px solid var(--color-text);
   color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
 }
 
 .btn-pill-small:hover {
@@ -233,8 +284,9 @@ a {
   text-align: center;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-snug);
   color: var(--color-muted);
   margin: 0 0 var(--space-lg);
 }
@@ -278,15 +330,18 @@ a {
 }
 
 .work-title {
-  font-weight: 700;
-  font-size: 1.25rem;
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
   margin-bottom: 0.4rem;
   text-align: center;
 }
 
 .work-tags {
   color: var(--color-muted);
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-normal);
   margin-bottom: var(--space-lg);
 }
 
@@ -313,8 +368,9 @@ a {
 }
 
 .about-heading {
-  font-size: 32px;
-  font-weight: 700;
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
 }
 
 .about-copy p:last-child {
@@ -330,7 +386,9 @@ a {
 
 .site-footer p {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-snug);
 }
 
 /* Responsive nav */
