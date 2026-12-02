@@ -684,6 +684,8 @@
       renderCase(Number(card.dataset.open));
       body.classList.remove('is-swapping');
       dialog.classList.remove('is-closing');
+      // Scrollbar width, so the overlay can cover the page's reserved scrollbar space
+      root.style.setProperty('--sbw', `${innerWidth - root.clientWidth}px`);
       dialog.showModal();
       dialog.scrollTop = 0;
       caseBar.classList.remove('is-scrolled');
