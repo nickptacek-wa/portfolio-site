@@ -415,6 +415,17 @@
   syncThemeUI();
 
   // ---------------------------------------------------------------------------
+  // Header links: each letter gets a copy beneath it for the hover roll.
+  // The link keeps its name for screen readers; the letters are hidden from them.
+  // ---------------------------------------------------------------------------
+  $$('.nav a').forEach((a) => {
+    const text = a.textContent.trim();
+    const row = [...text].map((ch, i) => `<span class="roll__c" style="--i:${i}">${ch}</span>`).join('');
+    a.setAttribute('aria-label', text);
+    a.innerHTML = `<span class="roll" aria-hidden="true"><span class="roll__row">${row}</span><span class="roll__row">${row}</span></span>`;
+  });
+
+  // ---------------------------------------------------------------------------
   // Masked words for the headline reveal
   // ---------------------------------------------------------------------------
   $$('[data-split] > span').forEach((line) => {

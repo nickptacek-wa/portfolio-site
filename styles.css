@@ -188,13 +188,20 @@ body::after {
   display: flex; align-items: center; justify-content: flex-end; gap: clamp(20px, 2.2vw, 32px);
 }
 .nav a { position: relative; color: var(--muted); transition: color 0.3s; }
-.nav a:hover, .nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--fg); }
-.nav a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 1px;
-  background: currentColor; transform: scaleX(0); transform-origin: right;
-  transition: transform 0.5s var(--ease);
+.nav a:hover, .nav a:focus-visible, .nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--fg); }
+
+/* Letter roll (main.js splits each link): on hover every letter rises out of frame,
+   first to last, while a copy rises in from below */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; padding-block: 0.12em; margin-block: -0.12em; }
+.roll__row { grid-area: 1 / 1; display: inline-flex; white-space: pre; }
+.roll__c {
+  display: inline-block;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  transition-delay: calc(var(--i) * 24ms);
 }
-.nav a:hover::after, .nav a[aria-current="true"]::after, .nav a[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
+.roll__row + .roll__row .roll__c { transform: translateY(130%); }
+.nav a:is(:hover, :focus-visible) .roll__row:first-child .roll__c { transform: translateY(-130%); }
+.nav a:is(:hover, :focus-visible) .roll__row + .roll__row .roll__c { transform: none; }
 
 .theme-toggle {
   display: grid; place-items: center;
