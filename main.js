@@ -21,7 +21,7 @@
       // Long-form case study (overlay renders the story layout when this exists)
       story: {
         client: 'Outreach Mobile',
-        tone: ['#191342', '#4a3aa6'],
+        tone: ['var(--outreach-a)', 'var(--outreach-b)'],
         intro: [
           'Sales reps traveling between meetings, conferences, or client visits needed a solution to stay connected and productive on the go.',
           'The Outreach mobile app bridges this gap, delivering key capabilities of the Outreach platform directly to salespeople, wherever they are.',
@@ -36,10 +36,10 @@
           title: 'Opportunity in action',
           text: 'In a weeklong design sprint in Prague, I partnered with Outreach’s design team to define the vision for their first mobile app.',
           days: [
-            { label: 'Day 1', name: 'What and why', c1: '#5fe0a3', c2: '#3cc8d8', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
-            { label: 'Day 2', name: 'Flow', c1: '#3cc8d8', c2: '#4f8ff5', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
-            { label: 'Day 3', name: 'Concepts', c1: '#4f8ff5', c2: '#9a6cf5', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
-            { label: 'Days 4–5', name: 'Refinement', c1: '#9a6cf5', c2: '#ef5fb5', items: ['Key screen wireframes', 'V1 prototyping'] },
+            { label: 'Day 1', name: 'What and why', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
+            { label: 'Day 2', name: 'Flow', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
+            { label: 'Day 3', name: 'Concepts', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+            { label: 'Days 4–5', name: 'Refinement', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
           ],
         },
         method: {
