@@ -25,7 +25,7 @@
   <header class="site-header grid">
     <a class="brand" href="index.html"><span class="brand__name">Nick Ptacek</span></a>
     <nav class="nav" aria-label="Primary">
-      <a href="index.html#work">Work</a>
+      <a href="index.html#featured">Work</a>
       <a href="about.html" aria-current="page">About</a>
       <a href="contact.html">Contact</a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">
@@ -37,18 +37,22 @@
 
   <main class="about-page">
     <section class="about grid" aria-labelledby="about-title">
-      <!-- Portrait placeholder: swap for <img src="portrait.jpg" alt="Nick Ptacek"> -->
-      <div class="about__media" role="img" aria-label="Portrait placeholder"></div>
+      <!-- Photos crossfade slowly, headshot first (main.js). Only the visible photo is exposed to screen readers. -->
+      <figure class="about__media photos" data-photos>
+        <img class="photos__img is-active" src="images/about-headshot.webp" width="1200" height="1387" alt="Portrait of Nick Ptacek" fetchpriority="high">
+        <img class="photos__img" src="images/about-bh.webp" width="1000" height="1000" alt="A band on stage in purple light, seen over a packed concert crowd" loading="lazy" aria-hidden="true">
+        <img class="photos__img" src="images/about-port.webp" width="1000" height="1000" alt="A beer held up over Lisbon’s red rooftops, with the 25 de Abril bridge in the distance" loading="lazy" aria-hidden="true">
+        <img class="photos__img" src="images/about-italy.webp" width="1000" height="1000" alt="Hillside village above the sea on the Amalfi Coast, Italy" loading="lazy" aria-hidden="true">
+        <img class="photos__img" src="images/about-golf.webp" width="1000" height="1000" alt="Geese grazing on a sunlit golf green near a red flag, with tall evergreens behind" loading="lazy" aria-hidden="true">
+      </figure>
 
       <div class="about__body">
-        <h1 class="sr-only" id="about-title">About Nick Ptacek</h1>
-        <p class="about__lead" data-split><span>I'm Nick, a senior product designer in Seattle building digital experiences for people.</span></p>
+        <h1 class="about__title" id="about-title" data-split><span>About me</span></h1>
         <div class="about__copy">
-          <p>I design products people come back to because they work the way they expect. My process starts with the people using the thing: watching where they hesitate, listening for the words they use, then shaping flows that remove the guesswork.</p>
-          <p>I move between strategy and pixels. One week that means running a design sprint with engineering and research; the next it means tuning the motion on a single confirmation so it feels certain.</p>
-          <p>I care about systems that let teams ship consistent, accessible work without waiting on design, and about leaving every product a little calmer than I found it.</p>
+          <p>It’s great to meet you. I’m Nick, a senior product designer focused on modern, human-centered solutions to complex problems. Over a decade of work at agencies and hyper-growth startups has taught me to move quickly, think strategically, and ship experiences that make people’s lives easier.</p>
+          <p>In my free time, you’ll find me hunting for Seattle’s best slice, tinkering with instruments, or hanging out with my pets.</p>
         </div>
-        <h2 class="about__sub">Skills</h2>
+        <h2 class="label about__sub">Skills</h2>
         <!-- Icons: Jam Icons by Michael Amprimo, MIT license -->
         <ul class="skills">
           <li><span class="skill__icon"><svg viewBox="-1.5 -4 24 24" aria-hidden="true"><path d="M13.071 7.762l6.417 2.575a1 1 0 0 1 .01 1.852l-8.85 3.664a1 1 0 0 1-.765 0L1.032 12.19a1 1 0 0 1 .01-1.852l6.53-2.62c.374-.15 1.556.29 2.693.294 1.215.004 2.387-.417 2.806-.249zM4.064 11.28l6.201 2.567 6.202-2.567-6.202-2.489-6.201 2.489zM10.638.786l8.85 3.551a1 1 0 0 1 .01 1.852l-8.85 3.664a1 1 0 0 1-.765 0L1.032 6.19a1 1 0 0 1 .01-1.852L9.892.786a1 1 0 0 1 .746 0zM4.064 5.28l6.201 2.567 6.202-2.567-6.202-2.489L4.064 5.28z"/></svg></span>Product design</li>

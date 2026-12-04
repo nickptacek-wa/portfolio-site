@@ -395,11 +395,16 @@
     if (themeMeta) themeMeta.content = t === 'dark' ? '#161617' : '#f3f2ef';
   }
 
-  // The two themes crossfade softly, where the browser supports view transitions
+  // Colours ease to the new theme; the class only lives for the length of the fade
+  let themingTimer = 0;
   function setTheme(theme, animate) {
-    const apply = () => { root.dataset.theme = theme; syncThemeUI(); };
-    if (!document.startViewTransition || reduced() || !animate) return apply();
-    document.startViewTransition(apply);
+    if (animate && !reduced()) {
+      root.classList.add('is-theming');
+      clearTimeout(themingTimer);
+      themingTimer = setTimeout(() => root.classList.remove('is-theming'), 700);
+    }
+    root.dataset.theme = theme;
+    syncThemeUI();
   }
 
   themeToggles.forEach((b) => b.addEventListener('click', () => {
@@ -482,9 +487,22 @@
     if (pointerNearHeader) pinHeader();
   }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { pointerNearHeader = false; });
-  $$('.site-header a').forEach((a) => a.addEventListener('click', () => {
-    pinnedUntil = performance.now() + 1400;
-    pinHeader();
+  // Keep the header in view while a link scrolls the page
+  const holdHeader = () => { pinnedUntil = performance.now() + 1400; pinHeader(); };
+  $$('.site-header a, a[href^="#"]').forEach((a) => a.addEventListener('click', holdHeader));
+
+  // In-page jumps stop just below the header
+  const setHeaderHeight = () => root.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  setHeaderHeight();
+  addEventListener('resize', setHeaderHeight, { passive: true });
+
+  // A header link to the page you're already on scrolls to the top instead of reloading
+  $$('.site-header a').forEach((a) => a.addEventListener('click', (e) => {
+    const url = new URL(a.href, location.href);
+    const here = url.pathname.replace(/index\.html$/, '') === location.pathname.replace(/index\.html$/, '');
+    if (!here || url.hash) return;
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
   }));
 
   // Each intro word fades, lifts and softens as it reaches the header, and comes back on the way down
@@ -701,6 +719,48 @@
       closeCase();
     });
     $('[data-close]').addEventListener('click', closeCase);
+  }
+
+
+  // ---------------------------------------------------------------------------
+  // About page: photos crossfade slowly and loop, headshot first.
+  // Off for reduced motion; paused while the tab is hidden.
+  // ---------------------------------------------------------------------------
+  const photos = $('[data-photos]');
+  if (photos) {
+    const imgs = $$('.photos__img', photos);
+    const INTERVAL = 4500;
+    let index = 0;
+    let timer = 0;
+
+    const show = (i) => {
+      imgs[index].classList.remove('is-active');
+      imgs[index].setAttribute('aria-hidden', 'true');
+      index = i;
+      imgs[index].classList.add('is-active');
+      imgs[index].removeAttribute('aria-hidden');
+    };
+    // Only move on once the next photo has loaded, so a fade never lands on a blank frame
+    const next = () => {
+      const n = (index + 1) % imgs.length;
+      const img = imgs[n];
+      if (img.complete && img.naturalWidth) show(n);
+      else img.decode().then(() => show(n), () => {});
+    };
+    const stop = () => { clearInterval(timer); timer = 0; };
+    const start = () => {
+      stop();
+      if (!reduced() && !document.hidden) timer = setInterval(next, INTERVAL);
+    };
+    // Reduced motion: stay on the headshot
+    const applyMotionPref = () => {
+      if (reduced() && index !== 0) show(0);
+      start();
+    };
+
+    document.addEventListener('visibilitychange', start);
+    reduceMQ.addEventListener('change', applyMotionPref);
+    applyMotionPref();
   }
 
 
