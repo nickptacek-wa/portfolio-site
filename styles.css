@@ -777,6 +777,11 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 /* ---------- Layout 2 of a case study: one reading column ---------- */
 .alt { width: min(720px, 100% - 2 * var(--m)); margin-inline: auto; padding-top: clamp(48px, 7vw, 96px); }
 .alt--result { padding-top: 0; }
+/* Layout 2 intro: sits close under the top bar, with more room between title, lede and details */
+.alt--intro { padding-top: clamp(8px, 1.5vw, 24px); }
+.alt-intro .alt-lede { margin-top: clamp(24px, 2.4vw, 32px); }
+.alt-intro .alt-meta { margin-top: clamp(32px, 3.2vw, 44px); }
+.alt--intro .alt-hero { margin-top: clamp(48px, 5vw, 72px); }
 .alt--end { padding-top: 0; margin-top: -24px; padding-bottom: clamp(64px, 8vw, 120px); }
 .alt-title {
   font: 500 var(--text-h1)/1.04 var(--display);

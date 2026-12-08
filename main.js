@@ -277,8 +277,8 @@
     const a = s.alt;
     const list = (rows) => `<ul>${rows.map(([k, t]) => `<li>${icon(k)}<span>${t}</span></li>`).join('')}</ul>`;
     return `
-      <div class="alt">
-        <header>
+      <div class="alt alt--intro">
+        <header class="alt-intro">
           <h2 class="alt-title reveal" id="case-title">${p.title}</h2>
           <p class="alt-lede reveal">${a.lede}</p>
           <div class="alt-meta reveal">${list(a.roles)}${list(a.facts)}</div>
