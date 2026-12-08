@@ -134,7 +134,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html.is-locked, html.is-locked body { overflow: hidden; }
+html.is-locked, html.is-locked body { overflow: hidden; overscroll-behavior: none; }
 /* Slim scrollbar that sits on the page colour instead of the browser's grey track */
 html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) var(--bg); }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--bg); overflow-x: clip; scrollbar-gutter: stable; }
@@ -500,11 +500,12 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 /* ---------- Case study dialog ---------- */
 .case {
   /* Reach over the page's reserved scrollbar space (--sbw, set on open) so nothing behind has to move */
-  width: calc(100vw + var(--sbw, 0px)); height: 100dvh; inset: 0 auto auto 0;
+  /* lvh: stays full height when mobile toolbars collapse, so the page never shows below */
+  width: calc(100vw + var(--sbw, 0px)); height: 100vh; height: 100lvh; inset: 0 auto auto 0;
   max-width: none; max-height: none;
   margin: 0; padding: 0; border: 0;
   background: var(--bg); color: var(--fg);
-  overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
+  overflow-y: auto; overflow-x: hidden; overscroll-behavior: none;
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent;
 }

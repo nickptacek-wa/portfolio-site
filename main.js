@@ -306,7 +306,6 @@
         </figure>
 
         <section class="alt-sec">
-          ${introArt()}
           <h3 class="alt-label reveal">Background</h3>
           <p class="alt-lede reveal">${a.background.lede}</p>
           <p class="alt-text reveal">${a.background.text}</p>
