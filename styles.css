@@ -520,7 +520,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   background: linear-gradient(var(--bg) 60%, transparent);
 }
 /* Case-study menu: a frosted panel of all case studies with thumbnails */
-.case-menu { grid-column: 1 / 10; justify-self: start; position: relative; }
+.case-menu { grid-column: 1 / 7; justify-self: start; position: relative; }
 .case-menu__btn {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 38px; padding: 0 14px; border-radius: var(--radius-full);
