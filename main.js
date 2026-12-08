@@ -81,7 +81,6 @@
           process: {
             lede: '<b>In a weeklong design sprint in Prague,</b> I partnered with Outreach’s design team to define the vision for their first mobile app.',
             text: 'My role was to help facilitate the sessions, work through the asks, help create driving principles, create a design system, and work with the team as the main production / creative director.',
-            // Each day shows the matching image from method.steps
             days: [
               { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
               { label: 'Day 2', name: 'Strategy', color: 'var(--day-3)', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', items: ['Bubble mapping', 'Defined MVP scope', 'App sitemap (IA and navigation)'] },
@@ -259,7 +258,7 @@
       </div>`;
   }
 
-  // Layout 2: one calm reading column, goals and stats, a day-by-day accordion, then the result carousel
+  // Layout 2: one calm reading column, goals and stats, a day-by-day accordion, then the result
   const CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
   function altStoryHTML(p, next) {
     const s = p.story;
@@ -304,7 +303,6 @@
               <details class="alt-day" style="--dot: ${d.color};"${i === 0 ? ' open' : ''}>
                 <summary><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
                 <div class="alt-day__body">
-                  ${s.method.steps[i] ? `<span class="alt-day__art">${pic(s.method.steps[i].image)}</span>` : ''}
                   <p>${d.text}</p>
                   <ul>${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
                 </div>
@@ -317,16 +315,6 @@
           <p class="alt-lede alt-lede--bright reveal">${a.result.lede}</p>
           <p class="alt-text reveal">${a.result.text}</p>
         </section>
-      </div>
-
-      <div class="story-carousel alt-carousel reveal" data-carousel>
-        <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
-          ${s.result.slides.map((im) => `<figure class="story-slide">${pic(im)}</figure>`).join('')}
-        </div>
-        <div class="story-carousel__nav">
-          <button class="btn story-carousel__btn" type="button" data-dir="-1" aria-label="Previous image">${icon('prev')}</button>
-          <button class="btn story-carousel__btn" type="button" data-dir="1" aria-label="Next image">${icon('next')}</button>
-        </div>
       </div>
 
       <div class="alt alt--end">
