@@ -61,6 +61,39 @@
             { src: 'images/mobile-mockup-3.webp', w: 1230, h: 852, alt: 'The home and daily tasks screens together.' },
           ],
         },
+        // Layout 2 of this case study (switch with the Layout control beside Close)
+        alt: {
+          lede: 'Crafting a simple, intuitive, and workflow-based app <b>that improves seller efficiency on the go.</b>',
+          roles: [['compass', 'Design strategy'], ['pen', 'Interaction design'], ['lightbulb', 'Creative direction']],
+          facts: [['calendar', 'Spring 2025'], ['clock', '1 Week']],
+          background: {
+            lede: 'Sales professionals are constantly on the move—but until recently, <b>Outreach didn’t have a mobile app to support them.</b>',
+            text: 'While mobile apps are common across the industry, the lack of one had become both a competitive gap and a pain point. The Outreach mobile app bridges this gap, delivering key capabilities directly to salespeople, wherever they are.',
+            goals: [
+              { label: 'User goal', title: 'Sales happen on the move. It’s time Outreach did too.', text: 'Reps struggle to stay connected between meetings and client visits, attempting—and struggling—to use the desktop experience.' },
+              { label: 'Business goal', title: 'Customers are asking, reps need it—mobile is a must.', text: 'Over 90 organizations requested a mobile app. It’s what customers expect—and they were ready to walk without it.' },
+            ],
+            stats: [
+              { value: '17%', text: 'of all users accessed Outreach from mobile devices' },
+              { value: '90+', text: 'organizations requested a mobile app' },
+            ],
+          },
+          process: {
+            lede: '<b>In a weeklong design sprint in Prague,</b> I partnered with Outreach’s design team to define the vision for their first mobile app.',
+            text: 'My role was to help facilitate the sessions, work through the asks, help create driving principles, create a design system, and work with the team as the main production / creative director.',
+            // Each day shows the matching image from method.steps
+            days: [
+              { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
+              { label: 'Day 2', name: 'Strategy', color: 'var(--day-3)', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', items: ['Bubble mapping', 'Defined MVP scope', 'App sitemap (IA and navigation)'] },
+              { label: 'Day 3', name: 'Concept development', color: 'var(--day-4)', text: 'Leveraging customer interviews and prior exercises, we identified and developed core workflows to support on-the-go sales professionals.', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+              { label: 'Days 4–5', name: 'Refinement', color: 'var(--day-5)', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity, then focused on the key workflows that fit our principles and user needs.', items: ['Key screen wireframes', 'V1 prototyping'] },
+            ],
+          },
+          result: {
+            lede: 'By the end of the workshop, my team and I developed a prototype of the Outreach mobile experience, securing buy-in from senior leadership.',
+            text: 'The approved direction was shared with customers, is guiding development, and is set to launch later this year.',
+          },
+        },
       },
       scene: 'phone',
       grade: { deep: '#081418', mid: '#173a40', light: '#8fc7bf', lx: 0.78, ly: 0.2, s1: '#eef2ee', s2: '#d3e0db', ui: '#0f2226', accent: '#2f7f78', edge: '#bfe3dc' },
@@ -151,10 +184,12 @@
     lightbulb: ['-5 -2 24 24', 'M9 14v-2.298l.856-.597a5 5 0 1 0-5.712 0l.856.597V14h1V6a1 1 0 1 1 2 0v8h1zm0 2H5v2h4v-2zM0 7a7 7 0 1 1 11 5.745V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5.255A6.992 6.992 0 0 1 0 7z'],
     map: ['-2 -2 24 24', 'M2 17.613l3.419-1.14A5 5 0 0 1 6 16.317V2.387L2 3.721v13.892zm-.662 2.328A1 1 0 0 1 0 19V3a1 1 0 0 1 .706-.956L5.419.473a5 5 0 0 1 3.162 0l3.47 1.157a3 3 0 0 0 1.898 0L18.662.059A1 1 0 0 1 20 1v16a1 1 0 0 1-.706.956l-4.713 1.571a5 5 0 0 1-3.162 0l-3.47-1.157a3 3 0 0 0-1.898 0l-4.713 1.571zM18 16.28V2.387l-3.419 1.14a5 5 0 0 1-.581.156v13.93l4-1.334zm-6 1.334V3.683a5 5 0 0 1-.581-.156L8 2.387v13.93a5 5 0 0 1 .581.156L12 17.613z'],
     flag: ['-4 -2 24 24', 'M2 1h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H2v7a1 1 0 0 1-2 0V1a1 1 0 1 1 2 0zm0 9h12V3H2v7z'],
+    calendar: ['0 0 24 24', 'M7 2h2v2h6V2h2v2h2a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2zM5 9h14v10H5z', 'evenodd'],
+    clock: ['0 0 24 24', 'M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zM12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM11 7h2v5h4v2h-6z', 'evenodd'],
     prev: ['-8 -5 24 24', 'M2.757 7l4.95 4.95a1 1 0 1 1-1.414 1.414L.636 7.707a1 1 0 0 1 0-1.414L6.293.636A1 1 0 0 1 7.707 2.05L2.757 7z'],
     next: ['-8 -5 24 24', 'M5.314 7.071l-4.95-4.95A1 1 0 0 1 1.778.707l5.657 5.657a1 1 0 0 1 0 1.414l-5.657 5.657a1 1 0 0 1-1.414-1.414l4.95-4.95z'],
   };
-  const icon = (k) => `<svg viewBox="${ICONS[k][0]}" aria-hidden="true" focusable="false"><path d="${ICONS[k][1]}"/></svg>`;
+  const icon = (k) => `<svg viewBox="${ICONS[k][0]}" aria-hidden="true" focusable="false"><path${ICONS[k][2] ? ` fill-rule="${ICONS[k][2]}"` : ''} d="${ICONS[k][1]}"/></svg>`;
   const pic = (im, { eager = false, cls = '' } = {}) =>
     `<img${cls ? ` class="${cls}"` : ''} src="${im.src}" alt="${im.alt}" width="${im.w}" height="${im.h}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">`;
 
@@ -220,6 +255,81 @@
       </section>
 
       <div class="story-end grid">
+        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
+      </div>`;
+  }
+
+  // Layout 2: one calm reading column, goals and stats, a day-by-day accordion, then the result carousel
+  const CHEVRON = '<svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+  function altStoryHTML(p, next) {
+    const s = p.story;
+    const a = s.alt;
+    const list = (rows) => `<ul>${rows.map(([k, t]) => `<li>${icon(k)}<span>${t}</span></li>`).join('')}</ul>`;
+    return `
+      <div class="alt">
+        <header>
+          <h2 class="alt-title reveal" id="case-title">${p.title}</h2>
+          <p class="alt-lede reveal">${a.lede}</p>
+          <div class="alt-meta reveal">${list(a.roles)}${list(a.facts)}</div>
+        </header>
+
+        <figure class="alt-hero reveal">
+          <span class="alt-hero__glow" aria-hidden="true"></span>
+          ${pic({ src: p.image, alt: p.alt, w: 1600, h: 900 }, { eager: true })}
+        </figure>
+
+        <section class="alt-sec">
+          <h3 class="alt-label reveal">Background</h3>
+          <p class="alt-lede reveal">${a.background.lede}</p>
+          <p class="alt-text reveal">${a.background.text}</p>
+          <div class="alt-goals">
+            ${a.background.goals.map((g) => `
+              <div class="alt-goal reveal">
+                <p class="alt-label">${g.label}</p>
+                <h4>${g.title}</h4>
+                <p>${g.text}</p>
+              </div>`).join('')}
+          </div>
+          <div class="alt-stats reveal">
+            ${a.background.stats.map((st, i) => `<p class="alt-stat alt-stat--${i + 1}"><strong>${st.value}</strong><span>${st.text}</span></p>`).join('')}
+          </div>
+        </section>
+
+        <section class="alt-sec">
+          <h3 class="alt-label reveal">Process</h3>
+          <p class="alt-lede reveal">${a.process.lede}</p>
+          <p class="alt-text reveal">${a.process.text}</p>
+          <div class="alt-days reveal">
+            ${a.process.days.map((d, i) => `
+              <details class="alt-day" style="--dot: ${d.color};"${i === 0 ? ' open' : ''}>
+                <summary><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
+                <div class="alt-day__body">
+                  ${s.method.steps[i] ? `<span class="alt-day__art">${pic(s.method.steps[i].image)}</span>` : ''}
+                  <p>${d.text}</p>
+                  <ul>${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
+                </div>
+              </details>`).join('')}
+          </div>
+        </section>
+
+        <section class="alt-sec">
+          <h3 class="alt-label reveal">Result</h3>
+          <p class="alt-lede alt-lede--bright reveal">${a.result.lede}</p>
+          <p class="alt-text reveal">${a.result.text}</p>
+        </section>
+      </div>
+
+      <div class="story-carousel alt-carousel reveal" data-carousel>
+        <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
+          ${s.result.slides.map((im) => `<figure class="story-slide">${pic(im)}</figure>`).join('')}
+        </div>
+        <div class="story-carousel__nav">
+          <button class="btn story-carousel__btn" type="button" data-dir="-1" aria-label="Previous image">${icon('prev')}</button>
+          <button class="btn story-carousel__btn" type="button" data-dir="1" aria-label="Next image">${icon('next')}</button>
+        </div>
+      </div>
+
+      <div class="alt alt--end">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
       </div>`;
   }
@@ -585,13 +695,24 @@
     let caseIndex = 0;
     let caseTrigger = null;
 
+    // Layout switch for case studies that have a second layout; the choice is remembered
+    const versionBox = $('[data-case-version]');
+    const versionBtns = $$('[data-version]', versionBox);
+    let storyVersion = 'a';
+    try { if (localStorage.getItem('caseLayout') === 'b') storyVersion = 'b'; } catch (e) { /* ignore */ }
+
     const renderCase = (i) => {
       const p = PROJECTS[i];
       const next = PROJECTS[(i + 1) % PROJECTS.length];
       caseIndex = i;
       menuItems.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-      dialog.classList.toggle('case--story', Boolean(p.story));
-      body.innerHTML = p.story ? storyHTML(p, next) : `
+      const hasAlt = Boolean(p.story && p.story.alt);
+      const alt = hasAlt && storyVersion === 'b';
+      versionBox.hidden = !hasAlt;
+      versionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.version === storyVersion)));
+      dialog.classList.toggle('case--story', Boolean(p.story) && !alt);
+      dialog.classList.toggle('case--alt', alt);
+      body.innerHTML = alt ? altStoryHTML(p, next) : p.story ? storyHTML(p, next) : `
         <div class="case__media"><div class="case__frame">${media(p, { eager: true })}</div></div>
         <header class="case__head grid">
           <h2 class="case__title" id="case-title">${p.title}</h2>
@@ -618,6 +739,18 @@
         $('.case__close', dialog).focus({ preventScroll: true });
       });
     };
+
+    versionBtns.forEach((b) => b.addEventListener('click', () => {
+      if (b.dataset.version === storyVersion) return;
+      storyVersion = b.dataset.version;
+      try { localStorage.setItem('caseLayout', storyVersion); } catch (e) { /* ignore */ }
+      renderCase(caseIndex);
+      dialog.scrollTop = 0;
+      caseBar.classList.remove('is-scrolled');
+      body.classList.remove('is-swapping');
+      void body.offsetWidth;
+      body.classList.add('is-swapping');
+    }));
 
     // Sections fade and rise in as they scroll into view inside the overlay
     let revealObserver = null;

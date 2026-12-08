@@ -559,7 +559,24 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case-menu__text { display: grid; gap: 4px; }
 .case-menu__text small { font-size: var(--text-xs); color: var(--muted); }
 .case-menu__text strong { font: 600 var(--text-md)/1.25 var(--display); letter-spacing: -0.01em; }
-.case__close { grid-column: 11 / 13; justify-self: end; min-height: 38px; padding: 0 16px; font-size: var(--text-sm); }
+.case__actions { grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 8px; }
+.case__close { min-height: 38px; padding: 0 16px; font-size: var(--text-sm); }
+
+/* Layout switch: "Layout 1 2" pill beside Close, shown only for case studies with a second layout */
+.case-version {
+  display: inline-flex; align-items: center; gap: 2px;
+  min-height: 38px; padding: 3px; border-radius: var(--radius-full);
+  background: var(--soft); font-size: var(--text-sm);
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.case-version[hidden] { display: none; }
+.case-version__label { padding: 0 6px 0 10px; opacity: 0.7; }
+.case-version button {
+  min-width: 32px; height: 32px; border-radius: var(--radius-full);
+  font-weight: 500; transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.case-version button:hover { background: var(--soft-hover); }
+.case-version button[aria-pressed="true"] { background: var(--btn-bg); color: var(--btn-fg); }
 
 .case__body { padding-bottom: 80px; }
 .case__body.is-swapping { animation: swap var(--dur-base) var(--ease) both; }
@@ -612,6 +629,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .case--story .case__bar:not(.is-scrolled) { color: var(--on-color); }
 .case--story .case__bar:not(.is-scrolled) .case-menu__btn { background: color-mix(in srgb, var(--on-color) 14%, transparent); }
+.case--story .case__bar:not(.is-scrolled) .case-version { background: color-mix(in srgb, var(--on-color) 14%, transparent); color: var(--on-color); }
 .case--story .case__bar:not(.is-scrolled) .case__close { background: color-mix(in srgb, var(--on-color) 14%, transparent); color: var(--on-color); }
 .case--story .case__bar.is-scrolled {
   background: var(--header-bg);
@@ -755,6 +773,101 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 
 .story-end { padding-bottom: clamp(64px, 8vw, 120px); }
 
+/* ---------- Layout 2 of a case study: one reading column ---------- */
+.alt { width: min(720px, 100% - 2 * var(--m)); margin-inline: auto; padding-top: clamp(48px, 7vw, 96px); }
+.alt--end { padding-top: 0; padding-bottom: clamp(64px, 8vw, 120px); }
+.alt-title {
+  font: 500 var(--text-h1)/1.04 var(--display);
+  letter-spacing: var(--track-h1);
+  max-width: 13ch; text-wrap: balance;
+}
+.alt-lede {
+  margin-top: 18px; max-width: 36ch;
+  font: 400 var(--text-h4)/1.35 var(--sans); letter-spacing: -0.01em;
+  color: var(--muted); text-wrap: pretty;
+}
+.alt-lede b, .alt-lede--bright { font-weight: inherit; color: var(--fg); }
+.alt-text { margin-top: 20px; max-width: 62ch; color: color-mix(in srgb, var(--fg) 82%, transparent); }
+.alt-label {
+  font: 500 var(--text-xs)/1 var(--sans);
+  letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted);
+}
+
+.alt-meta {
+  display: flex; flex-wrap: wrap; row-gap: 16px;
+  margin-top: 28px; padding-bottom: 36px; border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm); color: var(--muted);
+}
+.alt-meta ul { display: grid; align-content: start; gap: 10px; padding-right: 32px; }
+.alt-meta ul + ul { padding-left: 32px; border-left: 1px solid var(--line); }
+.alt-meta li { display: flex; align-items: center; gap: 10px; }
+.alt-meta svg { width: 14px; height: 14px; flex: none; fill: currentColor; }
+
+/* First image sits on a faint violet glow */
+.alt-hero { position: relative; isolation: isolate; margin-top: 44px; }
+.alt-hero__glow {
+  position: absolute; inset: -18% -14%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--outreach-glow) 30%, transparent), transparent);
+  filter: blur(24px);
+}
+:root[data-theme="light"] .alt-hero__glow { opacity: 0.7; }
+.alt-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); }
+
+.alt-sec { margin-top: clamp(72px, 9vw, 112px); }
+.alt-sec > .alt-lede { margin-top: 18px; }
+
+.alt-goals { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.alt-goal { padding: 22px; border-radius: var(--radius-lg); background: var(--bg-2); border: 1px solid var(--line); }
+.alt-goal h4 { margin: 16px 0 10px; font: 600 var(--text-lg)/1.3 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.alt-goal p:last-child { font-size: var(--text-sm); color: var(--muted); }
+
+.alt-stats { position: relative; height: 290px; margin-top: 48px; }
+.alt-stat {
+  position: absolute; display: grid; place-content: center; justify-items: center;
+  aspect-ratio: 1; padding: 0 22px; border-radius: 50%; text-align: center;
+}
+.alt-stat strong { font: 300 clamp(2.25rem, 1.8rem + 2vw, 3.25rem)/1 var(--display); letter-spacing: -0.04em; }
+.alt-stat span { margin-top: 8px; max-width: 15ch; font-size: var(--text-xs); line-height: 1.35; }
+.alt-stat--1 { width: 196px; left: calc(50% - 150px); top: 0; background: var(--outreach-a); color: var(--on-color); }
+.alt-stat--2 { width: 156px; left: calc(50% + 18px); top: 128px; background: #8fe6d3; color: #12322c; }
+
+.alt-days { margin-top: 40px; border-top: 1px solid var(--line); }
+.alt-day { border-bottom: 1px solid var(--line); }
+.alt-day summary {
+  display: flex; align-items: center; gap: 12px; min-height: 54px;
+  list-style: none; cursor: pointer; font-size: var(--text-md);
+}
+.alt-day summary::-webkit-details-marker { display: none; }
+.alt-day summary::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--dot); }
+.alt-day__label { font-size: var(--text-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); }
+.alt-day__name { font-weight: 500; }
+.alt-day summary svg {
+  margin-left: auto; width: 12px; height: 12px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.alt-day[open] summary svg { transform: rotate(180deg); }
+.alt-day summary:hover .alt-day__name { text-decoration: underline; text-underline-offset: 3px; }
+.alt-day__body { display: grid; gap: 18px; padding: 6px 0 30px; }
+.alt-day[open] .alt-day__body { animation: lift var(--dur-base) var(--ease) both; }
+.alt-day__art { display: block; aspect-ratio: 462 / 280; overflow: hidden; border-radius: var(--radius-md); background: var(--bg-2); }
+.alt-day__art img { width: 100%; height: 100%; object-fit: cover; }
+.alt-day__body p { color: color-mix(in srgb, var(--fg) 82%, transparent); }
+.alt-day__body ul { display: grid; gap: 8px; font-size: var(--text-sm); color: var(--muted); }
+.alt-day__body li::before {
+  content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px 2px;
+  border-radius: 50%; background: var(--dot); vertical-align: middle;
+}
+
+/* Result carousel: first slide lines up with the column, the next peeks in from the right */
+.story-carousel.alt-carousel { width: 100%; margin: 40px 0 clamp(72px, 9vw, 112px); }
+.alt-carousel .story-carousel__track {
+  padding-inline: max(var(--m), calc((100% - 720px) / 2));
+  scroll-padding-inline: max(var(--m), calc((100% - 720px) / 2));
+  gap: 16px;
+}
+.alt-carousel .story-slide { flex: 0 0 min(720px, 100% - 2 * var(--m) - 32px); scroll-snap-align: start; }
+
 /* Fade and rise as each piece scrolls into view; siblings follow a beat apart */
 .reveal {
   opacity: 0; transform: translateY(24px);
@@ -819,8 +932,8 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .story-carousel__track { padding-inline: var(--m); scroll-padding-inline: var(--m); gap: 12px; }
   .story-slide { flex-basis: calc(100vw - 2 * var(--m) - 32px); }
 
-  .case-menu { grid-column: 1 / 9; }
-  .case__close { grid-column: 9 / 13; }
+  .case-menu { grid-column: 1 / 7; }
+  .case__actions { grid-column: 7 / 13; }
   .case__title, .case__facts, .case__lede, .case__section { grid-column: 1 / -1; }
   .case__facts { padding-top: 0; }
 }
@@ -836,6 +949,13 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   /* Buttons keep their natural size from larger screens; the intro pair stays side by side,
      the About and Contact buttons stack */
   .about__actions, .form__foot { flex-direction: column; align-items: flex-start; }
+
+  /* Case study bar: the switch drops its word so menu, switch and Close share one line */
+  .case-version__label { display: none; }
+  .alt-goals { grid-template-columns: 1fr; }
+  .alt-stats { height: 250px; }
+  .alt-stat--1 { width: 168px; left: calc(50% - 128px); }
+  .alt-stat--2 { width: 136px; left: calc(50% + 8px); top: 112px; }
 }
 
 /* Narrow phones (iPhone SE and similar): keep the name and nav on one line */

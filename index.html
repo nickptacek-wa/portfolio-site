@@ -74,7 +74,14 @@
         </button>
         <div class="case-menu__panel" id="case-menu-panel" hidden></div>
       </div>
-      <button type="button" class="btn case__close" data-close>Close</button>
+      <div class="case__actions">
+        <div class="case-version" data-case-version role="group" aria-label="Case study layout" hidden>
+          <span class="case-version__label" aria-hidden="true">Layout</span>
+          <button type="button" data-version="a" aria-pressed="true" aria-label="Layout 1">1</button>
+          <button type="button" data-version="b" aria-pressed="false" aria-label="Layout 2">2</button>
+        </div>
+        <button type="button" class="btn case__close" data-close>Close</button>
+      </div>
     </div>
     <article class="case__body" data-case-body></article>
   </dialog>
