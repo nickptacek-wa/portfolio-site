@@ -728,6 +728,7 @@
         </div>`;
       revealIn(body);
       setupCarousel(body);
+      setupSprintLine(body);
       $('[data-next-case]', body).addEventListener('click', () => {
         renderCase((caseIndex + 1) % PROJECTS.length);
         dialog.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -768,6 +769,61 @@
         });
       }, { root: dialog, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       els.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Timeline line: colour follows the pointer along the full-width grey rule
+    let sprintLineOff = null;
+    function setupSprintLine(scope) {
+      if (sprintLineOff) { sprintLineOff(); sprintLineOff = null; }
+      const sprint = $('.sprint', scope);
+      if (!sprint || !finePointer) return;
+      const zone = sprint.closest('section') || sprint;
+      const days = $$('.sprint-day', sprint);
+      let raf = 0;
+      let lastX = 0;
+      // Where the line sits, and a gradient whose colours line up with each box beneath it
+      const measure = () => {
+        const sr = sprint.getBoundingClientRect();
+        const lineLeft = sr.left + sr.width / 2 - innerWidth / 2;
+        const pill = $('.sprint-day__pill', days[0]);
+        const pr = pill.getBoundingClientRect();
+        sprint.style.setProperty('--line-y', `${(pr.top - sr.top + pr.height / 2).toFixed(1)}px`);
+        const stops = days.map((d) => {
+          const r = $('.sprint-day__pill', d).getBoundingClientRect();
+          const c1 = d.style.getPropertyValue('--c1').trim();
+          const c2 = d.style.getPropertyValue('--c2').trim();
+          return `${c1} ${(r.left - lineLeft).toFixed(0)}px, ${c2} ${(r.right - lineLeft).toFixed(0)}px`;
+        });
+        const first = days[0].style.getPropertyValue('--c1').trim();
+        const last = days[days.length - 1].style.getPropertyValue('--c2').trim();
+        sprint.style.setProperty('--line-grad', `linear-gradient(90deg, ${first} 0, ${stops.join(', ')}, ${last} 100%)`);
+        return lineLeft;
+      };
+      // Measure once the overlay is on screen (it may still be closed while this runs)
+      let lineLeft = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => { lineLeft = measure(); }));
+      const update = () => {
+        raf = 0;
+        sprint.style.setProperty('--mx', `${(lastX - lineLeft).toFixed(1)}px`);
+      };
+      const onMove = (e) => {
+        const r = sprint.getBoundingClientRect();
+        const near = e.clientY > r.top - 48 && e.clientY < r.bottom + 48;
+        if (!near) { sprint.classList.remove('is-lit'); return; }
+        if (!sprint.classList.contains('is-lit')) { lineLeft = measure(); sprint.classList.add('is-lit'); }
+        lastX = e.clientX;
+        if (!raf) raf = requestAnimationFrame(update);
+      };
+      const onLeave = () => sprint.classList.remove('is-lit');
+      const onResize = () => { lineLeft = measure(); };
+      zone.addEventListener('pointermove', onMove, { passive: true });
+      zone.addEventListener('pointerleave', onLeave);
+      addEventListener('resize', onResize, { passive: true });
+      sprintLineOff = () => {
+        zone.removeEventListener('pointermove', onMove);
+        zone.removeEventListener('pointerleave', onLeave);
+        removeEventListener('resize', onResize);
+      };
     }
 
     // Result carousel: swipe or scroll natively; buttons step one slide at a time

@@ -700,17 +700,24 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
     linear-gradient(90deg, var(--c1), var(--c2)) border-box;
   transition: transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
-/* Hover line: runs through each pill behind its name and across the gap to the next,
-   in the pill's own gradient. The gap part is the shared colour, so the days read as one line. */
-.sprint-day__pill::before {
-  content: ""; position: absolute; top: 50%; left: -1px; right: -13px; z-index: -1;
-  height: 1px; pointer-events: none;
-  background: linear-gradient(90deg, var(--c1), var(--c2) calc(100% - 12px), var(--c2));
-  transform: scaleX(0); transform-origin: left;
-  transition: transform var(--dur-base) var(--ease);
-  transition-delay: calc(var(--d) * 70ms);
+/* Timeline line: a grey rule across the whole window, behind the day boxes.
+   Near the pointer it takes on the colours of the boxes it passes (main.js sets
+   --line-y, --line-grad and --mx; the mask shows colour only around the pointer). */
+.sprint { position: relative; isolation: isolate; }
+.sprint::before, .sprint::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; top: var(--line-y, 50%); width: 100vw; height: 1px;
+  transform: translateX(-50%);
 }
-.sprint-day:last-child .sprint-day__pill::before { right: -1px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+.sprint::before { background: color-mix(in srgb, var(--fg) 20%, transparent); }
+.sprint::after {
+  height: 2px; margin-top: -0.5px;
+  background: var(--line-grad, transparent);
+  opacity: 0; transition: opacity var(--dur-base) var(--ease);
+  -webkit-mask-image: linear-gradient(90deg, transparent calc(var(--mx, 50%) - 280px), #000 var(--mx, 50%), transparent calc(var(--mx, 50%) + 280px));
+  mask-image: linear-gradient(90deg, transparent calc(var(--mx, 50%) - 280px), #000 var(--mx, 50%), transparent calc(var(--mx, 50%) + 280px));
+}
+.sprint.is-lit::after { opacity: 1; }
 .sprint-day__items { margin: 0; padding: 0 0 0 2px; list-style: none; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
 .sprint-day__items li { transition: color var(--dur-fast) var(--ease), transform var(--dur-base) var(--ease); }
 .sprint-day__items li::before {
@@ -718,7 +725,6 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   background: linear-gradient(90deg, var(--c1), var(--c2)); opacity: 0.6; vertical-align: middle;
 }
 
-.sprint:hover .sprint-day__pill::before { transform: scaleX(1); }
 .sprint-day:hover .sprint-day__pill { box-shadow: 0 12px 32px -14px var(--c2); }
 .sprint-day:hover .sprint-day__items li { color: var(--fg); }
 .sprint-day:hover .sprint-day__items li:nth-child(n) { transform: translateX(2px); }
@@ -923,7 +929,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .story-intro::after { background: linear-gradient(to bottom, transparent 70%, var(--bg) 100%); }
   /* Timeline stacks into a vertical list on phones */
   .sprint { grid-template-columns: 1fr; gap: 28px; }
-  .sprint-day__pill::before { right: -1px; background: linear-gradient(90deg, var(--c1), var(--c2)); }
+  .sprint::before, .sprint::after { display: none; }
   .story-steps { grid-template-columns: 1fr; }
   /* First slide starts on the page margin; the next one peeks in at the edge */
   .story-center { grid-template-columns: minmax(0, 1fr); }
