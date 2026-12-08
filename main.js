@@ -202,6 +202,11 @@
   // Small Czech flag, drawn so it looks the same everywhere (Windows shows flag emoji as letters)
   const FLAG_CZ = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="10" fill="#f4f4f4"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/></svg>';
 
+  // Roles or dates as an icon list (the header's two columns, split by a rule)
+  const metaList = (rows) => `<ul>${rows.map(([k, t]) => `<li>${icon(k)}<span>${t}</span></li>`).join('')}</ul>`;
+  // Section intro graphic: grey placeholder until the final image is ready
+  const introArt = () => '<div class="alt-art alt-wide reveal" aria-hidden="true"></div>';
+
   // Result section, shared by both layouts: label, bright lede, short follow-up, then a carousel.
   // Slides are grey placeholder rectangles until final images are ready (one per result slide).
   const resultHTML = (s) => {
@@ -209,6 +214,7 @@
     return `
       <div class="alt alt--result">
         <section class="alt-sec">
+          ${introArt()}
           <h3 class="alt-label reveal">Result</h3>
           <p class="alt-lede${r.stats ? '' : ' alt-lede--bright'} reveal">${r.lede}</p>
           ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}
@@ -235,12 +241,13 @@
       <section class="story-intro" style="--tone-a: ${s.tone[0]}; --tone-b: ${s.tone[1]};">
         <div class="story-intro__inner grid">
           <div class="story-intro__text">
-            <p class="story-kicker reveal">${s.client}</p>
+            <p class="label story-kicker reveal">${s.client}</p>
             <h2 class="story-title reveal" id="case-title">${p.title}</h2>
             <div class="story-intro__copy reveal">${s.intro.map((t) => `<p>${t}</p>`).join('')}</div>
+            ${s.alt ? `<div class="alt-meta story-meta reveal">${metaList(s.alt.roles)}${metaList(s.alt.facts)}</div>` : `
             <ul class="story-skills reveal" aria-label="My role">
               ${s.skills.map((k) => `<li>${icon(k.icon)}<span>${k.label}</span></li>`).join('')}
-            </ul>
+            </ul>`}
           </div>
         </div>
       </section>
@@ -293,12 +300,13 @@
           <div class="alt-meta reveal">${list(a.roles)}${list(a.facts)}</div>
         </header>
 
-        <figure class="alt-hero reveal">
+        <figure class="alt-hero alt-wide reveal">
           <span class="alt-hero__glow" aria-hidden="true"></span>
           ${pic({ src: p.image, alt: p.alt, w: 1600, h: 900 }, { eager: true })}
         </figure>
 
         <section class="alt-sec">
+          ${introArt()}
           <h3 class="alt-label reveal">Background</h3>
           <p class="alt-lede reveal">${a.background.lede}</p>
           <p class="alt-text reveal">${a.background.text}</p>
@@ -836,10 +844,37 @@
     }
 
     // Result carousel: swipe or scroll natively; buttons step one slide at a time
+    // Result carousel: slides run edge to edge; the one in the middle is highlighted.
+    // Opens on the middle slide; a side slide comes to the centre when clicked.
+    function centreCarousel(track) {
+      const slides = $$('.story-slide', track);
+      const centre = (el, smooth) => track.scrollTo({
+        left: el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2,
+        behavior: smooth && !reduced() ? 'smooth' : 'auto',
+      });
+      const mark = () => {
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = slides[0];
+        slides.forEach((sl) => {
+          if (Math.abs(sl.offsetLeft + sl.offsetWidth / 2 - mid) < Math.abs(best.offsetLeft + best.offsetWidth / 2 - mid)) best = sl;
+        });
+        slides.forEach((sl) => sl.classList.toggle('is-active', sl === best));
+      };
+      let raf = 0;
+      track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; mark(); }); }, { passive: true });
+      slides.forEach((sl) => sl.addEventListener('click', () => centre(sl, true)));
+      // Wait for the overlay to be laid out, then start on the middle slide
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        centre(slides[Math.floor(slides.length / 2)], false);
+        mark();
+      }));
+    }
+
     function setupCarousel(scope) {
       const car = $('[data-carousel]', scope);
       if (!car) return;
       const track = $('.story-carousel__track', car);
+      if (car.classList.contains('alt-carousel')) centreCarousel(track);
       $$('[data-dir]', car).forEach((b) => b.addEventListener('click', () => {
         const slide = $('.story-slide', track);
         const step = slide.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);

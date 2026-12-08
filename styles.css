@@ -660,7 +660,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 :root[data-theme="light"] .story-intro::after { display: none; }
 .story-intro__inner { position: relative; z-index: 2; align-items: center; row-gap: 48px; }
 .story-intro__text { grid-column: 1 / 7; }
-.story-kicker { font-size: var(--text-sm); font-weight: 500; color: var(--on-color); opacity: 0.7; margin-bottom: 18px; }
+.story-kicker { display: block; color: var(--on-color); opacity: 0.75; margin-bottom: 18px; }
 .story-title {
   font: 500 var(--text-h1)/1.06 var(--display);
   letter-spacing: var(--track-h1);
@@ -675,6 +675,8 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .story-center { display: grid; justify-items: center; text-align: center; padding-inline: var(--pad); }
 .story-sub { margin-top: 12px; max-width: 46ch; color: var(--muted); font-size: var(--text-md); }
 
+.story-meta { margin-top: 36px; color: color-mix(in srgb, var(--on-color) 80%, transparent); }
+.story-meta ul + ul { border-left-color: color-mix(in srgb, var(--on-color) 22%, transparent); }
 .story-skills { margin-top: 36px; display: grid; gap: 14px; font-size: var(--text-md); color: var(--on-color); }
 .story-skills li { display: flex; align-items: center; gap: 12px; }
 .story-skills svg { width: 18px; height: 18px; flex: none; fill: currentColor; opacity: 0.8; }
@@ -786,15 +788,15 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .alt-title {
   font: 500 var(--text-h1)/1.04 var(--display);
   letter-spacing: var(--track-h1);
-  max-width: 13ch; text-wrap: balance;
+  text-wrap: balance;
 }
 .alt-lede {
-  margin-top: 18px; max-width: 36ch;
+  margin-top: 18px;
   font: 400 var(--text-h4)/1.35 var(--sans); letter-spacing: -0.01em;
   color: var(--muted); text-wrap: pretty;
 }
 .alt-lede b, .alt-lede--bright { font-weight: inherit; color: var(--fg); }
-.alt-text { margin-top: 20px; max-width: 62ch; color: color-mix(in srgb, var(--fg) 82%, transparent); }
+.alt-text { margin-top: 20px; color: color-mix(in srgb, var(--fg) 82%, transparent); }
 .alt-label {
   font: 500 var(--text-xs)/1 var(--sans);
   letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted);
@@ -818,7 +820,16 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   filter: blur(24px);
 }
 :root[data-theme="light"] .alt-hero__glow { opacity: 0.7; }
-.alt-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-lg); }
+.alt-hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-md); }
+/* Images run a little wider than the 720px text column (880px), never past the page margin */
+.alt-wide {
+  width: min(880px, 100vw - 2 * var(--m));
+  margin-inline: calc((100% - min(880px, 100vw - 2 * var(--m))) / 2);
+}
+.alt-art {
+  aspect-ratio: 16 / 9; margin-bottom: clamp(40px, 5vw, 64px);
+  border-radius: var(--radius-md); background: var(--bg-2); border: 1px solid var(--line);
+}
 
 .alt-sec { margin-top: clamp(72px, 9vw, 112px); }
 .alt-sec > .alt-lede { margin-top: 18px; }
@@ -845,7 +856,6 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   list-style: none; cursor: pointer; font-size: var(--text-md);
 }
 .alt-day summary::-webkit-details-marker { display: none; }
-.alt-day summary::before { content: ""; width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--dot); }
 .alt-day__label { font-size: var(--text-xs); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); }
 .alt-day__name { font-weight: 500; }
 .alt-day summary svg {
@@ -872,14 +882,21 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .alt-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .alt-link:hover .btn__arrow { transform: translateX(3px); }
 
-/* Result carousel: first slide lines up with the column, the next peeks in from the right */
-.story-carousel.alt-carousel { width: 100%; margin: 40px 0 clamp(72px, 9vw, 112px); }
+/* Result carousel: edge to edge, the middle slide in full, its neighbours dimmed at the sides */
+.story-carousel.alt-carousel { width: 100%; margin: 48px 0 clamp(72px, 9vw, 112px); }
 .alt-carousel .story-carousel__track {
-  padding-inline: max(var(--m), calc((100% - 720px) / 2));
-  scroll-padding-inline: max(var(--m), calc((100% - 720px) / 2));
-  gap: 16px;
+  --slide: min(880px, 100% - 2 * var(--m) - 48px);
+  padding-inline: calc((100% - var(--slide)) / 2);
+  scroll-padding-inline: calc((100% - var(--slide)) / 2);
+  gap: var(--gap);
 }
-.alt-carousel .story-slide { flex: 0 0 min(720px, 100% - 2 * var(--m) - 32px); scroll-snap-align: start; }
+.alt-carousel .story-slide {
+  flex: 0 0 var(--slide); scroll-snap-align: center;
+  border-radius: var(--radius-md); cursor: pointer;
+  opacity: 0.4; transform: scale(0.94);
+  transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+.alt-carousel .story-slide.is-active { opacity: 1; transform: none; cursor: default; }
 .alt-carousel .alt-slide { background: var(--bg-2); }
 .alt-day[open] .alt-day__body { animation: lift var(--dur-base) var(--ease) both; }
 .alt-day__body p { color: color-mix(in srgb, var(--fg) 82%, transparent); }
