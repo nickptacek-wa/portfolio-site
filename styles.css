@@ -908,6 +908,62 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .alt-carousel .alt-slide { background: var(--bg-2); }
 .alt-day[open] .alt-day__body { animation: lift var(--dur-base) var(--ease) both; }
 .alt-day__body p { color: color-mix(in srgb, var(--fg) 82%, transparent); }
+/* ---------- Layout 2, per the Figma design (portfolio-site-2026): no section labels; each
+   section opens on a two-tone lede, and a rule separates the sections ---------- */
+.case--alt .alt-title {
+  font: 500 clamp(2.5rem, 2.016rem + 2.066vw, 3.875rem)/1 var(--display);  /* 40-62px */
+  letter-spacing: var(--track-h1); color: var(--fg);
+}
+.case--alt .alt-intro .alt-meta { margin-top: 40px; font-size: var(--text-md); line-height: 1.55; }
+.case--alt .alt-meta ul { gap: 8px; padding-right: 28px; }
+.case--alt .alt-meta ul + ul { padding-left: 28px; }
+.case--alt .alt-meta li { gap: 12px; }
+.case--alt .alt-meta svg { width: 18px; height: 18px; }
+.case--alt .alt--intro .alt-hero { margin-top: 72px; }
+.case--alt .alt-sec { margin-top: 72px; }
+.case--alt .alt-lede {
+  margin-top: 0;
+  font: 600 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
+  color: color-mix(in srgb, var(--fg) 50%, transparent);
+}
+.case--alt .alt-lede b { color: var(--fg); }
+.case--alt .alt-text { margin-top: 32px; font-size: var(--text-lg); line-height: 1.55; color: color-mix(in srgb, var(--fg) 70%, transparent); }
+.case--alt .alt-rule { width: 100%; margin: 72px 0 0; border: 0; border-top: 1px solid var(--line); }
+
+.case--alt .alt-goals { margin-top: 56px; gap: clamp(16px, 3vw, 44px); }
+.case--alt .alt-goal { display: grid; gap: 12px; padding: 32px; }
+.case--alt .alt-goal .alt-label { font-size: 0.625rem; line-height: 18px; }
+.case--alt .alt-goal h4 { margin: 0; font: 400 var(--text-lg)/1.55 var(--sans); letter-spacing: 0; color: var(--fg); }
+.case--alt .alt-goal p:last-child { line-height: 1.55; }
+
+.case--alt .alt-process__art {
+  margin-top: 32px; aspect-ratio: 720 / 395;
+  border-radius: var(--radius-md); background: var(--bg-2); border: 1px solid var(--line);
+}
+.case--alt .alt-days { margin-top: 44px; border-top: 0; }
+.case--alt .alt-day { border-bottom: 0; }
+.case--alt .alt-day + .alt-day { border-top: 1px solid var(--line); }
+.case--alt .alt-day summary { gap: 12px; min-height: 0; padding: 16px 0; }
+.case--alt .alt-day:first-child summary { padding-top: 0; }
+.case--alt .alt-day__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--dot); }
+.case--alt .alt-day__label { font-size: 0.625rem; line-height: 18.6px; }
+.case--alt .alt-day__name { font: 600 var(--text-h6)/18px var(--sans); color: var(--fg); }
+.case--alt .alt-day summary svg { color: var(--muted); }
+.case--alt .alt-day__body { padding: 0 0 20px 20px; }
+
+.case--alt .alt--result .alt-lede { font: 500 var(--text-h4)/1.2 var(--sans); letter-spacing: var(--track-h4); }
+.case--alt .alt--result .alt-text { line-height: 28px; }
+.case--alt .alt-figs { display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 5vw, 72px); margin-top: 32px; border-top: 0; }
+.case--alt .alt-figs div { gap: 4px; padding-top: 0; }
+.case--alt .alt-figs dd { font: 500 clamp(2.5rem, 2.016rem + 2.066vw, 3.875rem)/1 var(--display); letter-spacing: var(--track-h1); }
+.case--alt .alt-figs dt { line-height: 1.55; }
+
+/* Result carousel: middle slide 880 wide, its neighbours smaller at the sides, no dimming */
+.case--alt .story-carousel.alt-carousel { margin-top: 72px; }
+.case--alt .alt-carousel .story-carousel__track { gap: 0; }
+.case--alt .alt-carousel .story-slide { opacity: 1; transform: scale(0.89); }
+.case--alt .alt-carousel .story-slide.is-active { transform: none; }
+
 /* Grey placeholder rectangles stand in for images that aren't ready yet */
 .alt-day__art, .alt-slide { display: block; background: var(--bg-2); border: 1px solid var(--line); }
 .alt-day__art { aspect-ratio: 462 / 280; border-radius: var(--radius-md); }

@@ -67,10 +67,10 @@
           roles: [['compass', 'Design strategy'], ['pen', 'Interaction design'], ['lightbulb', 'Creative direction']],
           facts: [['calendar', 'Spring 2025'], ['clock', '1 Week']],
           background: {
-            lede: 'Sales professionals are constantly on the move—but until recently, <b>Outreach didn’t have a mobile app to support them.</b>',
+            lede: 'Sales professionals are constantly on the move, but until recently, <b>Outreach didn’t have a mobile app to support them.</b>',
             text: 'While mobile apps are common across the industry, the lack of one had become both a competitive gap and a pain point. The Outreach mobile app bridges this gap, delivering key capabilities directly to salespeople, wherever they are.',
             goals: [
-              { label: 'User goal', title: 'Sales happen on the move. It’s time Outreach did too.', text: 'Reps struggle to stay connected between meetings and client visits, attempting—and struggling—to use the desktop experience.' },
+              { label: 'User goal', title: 'Sales happen on the move. It’s time Outreach did too.', text: 'Reps struggle to stay connected between meetings and client visits, attempting, and struggling, to use the desktop experience.' },
               { label: 'Business goal', title: 'Customers are asking, reps need it—mobile is a must.', text: 'Over 90 organizations requested a mobile app. It’s what customers expect—and they were ready to walk without it.' },
             ],
             stats: [
@@ -79,7 +79,7 @@
             ],
           },
           process: {
-            lede: '<b>In a weeklong design sprint in Prague,</b> I partnered with Outreach’s design team to define the vision for their first mobile app.',
+            lede: 'In a weeklong design sprint in Prague, <b>I co-led Outreach’s design team to define the vision for their first mobile app.</b>',
             text: 'My role was to help facilitate the sessions, work through the asks, help create driving principles, create a design system, and work with the team as the main production / creative director.',
             days: [
               { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
@@ -89,13 +89,13 @@
             ],
           },
           result: {
-            lede: 'By the end of the workshop, <b>I had built an interactive prototype of the Outreach mobile experience and won senior leadership’s buy-in.</b>',
+            lede: 'By the end of the week, <b>I had built an interactive prototype of the Outreach mobile experience and won senior leadership’s buy-in.</b>',
             stats: [
               { value: '5', label: 'Days' },
               { value: '45+', label: 'Unique screens' },
               { value: '13', label: 'MVP workflows' },
             ],
-            text: 'Working with the PM, I built the prototype and the talk track we pitched to senior executives, winning company-wide buy-in. The layout, information architecture, design system and visual direction I set became the foundation for the first release. I then handed the work off to global teams and supported them through launch.',
+            text: 'Working with the PM, I built the prototype and the talk track we pitched to senior executives, and won company-wide buy-in. The layout, information architecture, design system and visual direction I set became the foundation for the first release, and I handed the work off to global teams and supported them through the initial launch.',
             // Add the store URL to show the link, e.g. href: 'https://apps.apple.com/…'
             link: { label: 'View on the App Store', href: '' },
           },
@@ -207,18 +207,19 @@
   // Section intro graphic: grey placeholder until the final image is ready
   const introArt = () => '<div class="alt-art alt-wide reveal" aria-hidden="true"></div>';
 
-  // Result section, shared by both layouts: label, bright lede, short follow-up, then a carousel.
-  // Slides are grey placeholder rectangles until final images are ready (one per result slide).
-  const resultHTML = (s) => {
+  // Result section, shared by both layouts. Layout 1: label, intro art, lede, figures, text,
+  // carousel with arrows. Layout 2 (v2): lede, text, then large figures, and a carousel whose
+  // side slides sit smaller beside the middle one. Slides are grey placeholders for now.
+  const resultHTML = (s, v2 = false) => {
     const r = s.alt ? s.alt.result : { lede: s.result.text, text: '' };
+    const figs = r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : '';
+    const text = r.text ? `<p class="alt-text reveal">${r.text}</p>` : '';
     return `
       <div class="alt alt--result">
-        <section class="alt-sec">
-          ${introArt()}
-          <h3 class="alt-label reveal">Result</h3>
+        <section class="alt-sec" aria-label="Result">
+          ${v2 ? '' : `${introArt()}<h3 class="alt-label reveal">Result</h3>`}
           <p class="alt-lede${r.stats ? '' : ' alt-lede--bright'} reveal">${r.lede}</p>
-          ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}
-          ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
+          ${v2 ? text + figs : figs + text}
           ${r.link && r.link.href ? `<a class="alt-link reveal" href="${r.link.href}" target="_blank" rel="noopener">${r.link.label} ${ARROW}</a>` : ''}
         </section>
       </div>
@@ -227,10 +228,10 @@
         <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
           ${s.result.slides.map(() => '<div class="story-slide alt-slide"></div>').join('')}
         </div>
-        <div class="story-carousel__nav">
+        ${v2 ? '' : `<div class="story-carousel__nav">
           <button class="btn story-carousel__btn" type="button" data-dir="-1" aria-label="Previous image">${icon('prev')}</button>
           <button class="btn story-carousel__btn" type="button" data-dir="1" aria-label="Next image">${icon('next')}</button>
-        </div>
+        </div>`}
       </div>`;
   };
 
@@ -296,7 +297,6 @@
       <div class="alt alt--intro">
         <header class="alt-intro">
           <h2 class="alt-title reveal" id="case-title">${p.title}</h2>
-          <p class="alt-lede reveal">${a.lede}</p>
           <div class="alt-meta reveal">${list(a.roles)}${list(a.facts)}</div>
         </header>
 
@@ -305,8 +305,7 @@
           ${pic({ src: p.image, alt: p.alt, w: 1600, h: 900 }, { eager: true })}
         </figure>
 
-        <section class="alt-sec">
-          <h3 class="alt-label reveal">Background</h3>
+        <section class="alt-sec" aria-label="Background">
           <p class="alt-lede reveal">${a.background.lede}</p>
           <p class="alt-text reveal">${a.background.text}</p>
           <div class="alt-goals">
@@ -317,21 +316,19 @@
                 <p>${g.text}</p>
               </div>`).join('')}
           </div>
-          <div class="alt-stats reveal">
-            ${a.background.stats.map((st, i) => `<p class="alt-stat alt-stat--${i + 1}"><strong>${st.value}</strong><span>${st.text}</span></p>`).join('')}
-          </div>
         </section>
 
-        <section class="alt-sec">
-          <h3 class="alt-label reveal">Process</h3>
+        <hr class="alt-rule">
+
+        <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
+          <div class="alt-process__art reveal" aria-hidden="true"></div>
           <div class="alt-days reveal">
-            ${a.process.days.map((d, i) => `
-              <details class="alt-day" style="--dot: ${d.color};"${i === 0 ? ' open' : ''}>
-                <summary><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
+            ${a.process.days.map((d) => `
+              <details class="alt-day" style="--dot: ${d.color};">
+                <summary><span class="alt-day__dot" aria-hidden="true"></span><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
                 <div class="alt-day__body">
-                  <span class="alt-day__art" aria-hidden="true"></span>
                   <p>${d.text}</p>
                   <ul>${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
                 </div>
@@ -339,9 +336,10 @@
           </div>
         </section>
 
+        <hr class="alt-rule">
       </div>
 
-      ${resultHTML(s)}
+      ${resultHTML(s, true)}
 
       <div class="alt alt--end">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
