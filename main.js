@@ -89,17 +89,15 @@
             ],
           },
           result: {
-            lede: 'By the end of the workshop, I had built an interactive prototype of the Outreach mobile experience and won senior leadership’s buy-in.',
+            lede: 'By the end of the workshop, <b>I had built an interactive prototype of the Outreach mobile experience and won senior leadership’s buy-in.</b>',
             stats: [
-              { value: '13', label: 'workflows prototyped' },
-              { value: '9', label: 'MVP workflows' },
-              { value: '43', label: 'unique screens' },
+              { value: '5', label: 'Days' },
+              { value: '45+', label: 'Unique screens' },
+              { value: '13', label: 'MVP workflows' },
             ],
-            outcomes: [
-              { title: 'Pitched to the C-suite', text: 'Won company-wide buy-in, backed by customer conversations.' },
-              { title: 'Set the foundation', text: 'Layout, information architecture, design system and visual direction for the first release.' },
-              { title: 'Guided the release', text: 'Handed off to global teams and supported the initial launch.' },
-            ],
+            text: 'Working with the PM, I built the prototype and the talk track we pitched to senior executives, winning company-wide buy-in. The layout, information architecture, design system and visual direction I set became the foundation for the first release. I then handed the work off to global teams and supported them through launch.',
+            // Add the store URL to show the link, e.g. href: 'https://apps.apple.com/…'
+            link: { label: 'View on the App Store', href: '' },
           },
         },
       },
@@ -212,10 +210,10 @@
       <div class="alt alt--result">
         <section class="alt-sec">
           <h3 class="alt-label reveal">Result</h3>
-          <p class="alt-lede alt-lede--bright reveal">${r.lede}</p>
-          ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
+          <p class="alt-lede${r.stats ? '' : ' alt-lede--bright'} reveal">${r.lede}</p>
           ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}
-          ${r.outcomes ? `<ul class="alt-outcomes">${r.outcomes.map((o) => `<li class="reveal"><h4>${o.title}</h4><p>${o.text}</p></li>`).join('')}</ul>` : ''}
+          ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
+          ${r.link && r.link.href ? `<a class="alt-link reveal" href="${r.link.href}" target="_blank" rel="noopener">${r.link.label} ${ARROW}</a>` : ''}
         </section>
       </div>
 
