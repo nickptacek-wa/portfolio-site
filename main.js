@@ -195,6 +195,17 @@
   // Small Czech flag, drawn so it looks the same everywhere (Windows shows flag emoji as letters)
   const FLAG_CZ = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="10" fill="#f4f4f4"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/></svg>';
 
+  // Result section, shared by both layouts: label, bright lede, short follow-up. No images.
+  const resultHTML = (s) => {
+    const r = s.alt ? s.alt.result : { lede: s.result.text, text: '' };
+    return `
+        <section class="alt-sec">
+          <h3 class="alt-label reveal">Result</h3>
+          <p class="alt-lede alt-lede--bright reveal">${r.lede}</p>
+          ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
+        </section>`;
+  };
+
   // Long-form case study: full-colour intro, then sections that fade in as they're reached
   function storyHTML(p, next) {
     const s = p.story;
@@ -239,19 +250,9 @@
         </ol>
       </section>
 
-      <section class="story-section story-center">
-        <h3 class="story-h reveal">${s.result.title}</h3>
-        <p class="story-sub reveal">${s.result.text}</p>
-        <div class="story-carousel reveal" data-carousel>
-          <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
-            ${s.result.slides.map((im) => `<figure class="story-slide">${pic(im)}</figure>`).join('')}
-          </div>
-          <div class="story-carousel__nav">
-            <button class="btn story-carousel__btn" type="button" data-dir="-1" aria-label="Previous image">${icon('prev')}</button>
-            <button class="btn story-carousel__btn" type="button" data-dir="1" aria-label="Next image">${icon('next')}</button>
-          </div>
-        </div>
-      </section>
+      <div class="alt">
+        ${resultHTML(s)}
+      </div>
 
       <div class="story-end grid">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
@@ -310,11 +311,7 @@
           </div>
         </section>
 
-        <section class="alt-sec">
-          <h3 class="alt-label reveal">Result</h3>
-          <p class="alt-lede alt-lede--bright reveal">${a.result.lede}</p>
-          <p class="alt-text reveal">${a.result.text}</p>
-        </section>
+        ${resultHTML(s)}
       </div>
 
       <div class="alt alt--end">
