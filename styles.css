@@ -770,6 +770,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 
 /* ---------- Layout 2 of a case study: one reading column ---------- */
 .alt { width: min(720px, 100% - 2 * var(--m)); margin-inline: auto; padding-top: clamp(48px, 7vw, 96px); }
+.alt--result { padding-top: 0; }
 .alt--end { padding-top: 0; margin-top: -24px; padding-bottom: clamp(64px, 8vw, 120px); }
 .alt-title {
   font: 500 var(--text-h1)/1.04 var(--display);
@@ -844,8 +845,20 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .alt-day[open] summary svg { transform: rotate(180deg); }
 .alt-day summary:hover .alt-day__name { text-decoration: underline; text-underline-offset: 3px; }
 .alt-day__body { display: grid; gap: 18px; padding: 6px 0 30px; }
+/* Result carousel: first slide lines up with the column, the next peeks in from the right */
+.story-carousel.alt-carousel { width: 100%; margin: 40px 0 clamp(72px, 9vw, 112px); }
+.alt-carousel .story-carousel__track {
+  padding-inline: max(var(--m), calc((100% - 720px) / 2));
+  scroll-padding-inline: max(var(--m), calc((100% - 720px) / 2));
+  gap: 16px;
+}
+.alt-carousel .story-slide { flex: 0 0 min(720px, 100% - 2 * var(--m) - 32px); scroll-snap-align: start; }
+.alt-carousel .alt-slide { background: var(--bg-2); }
 .alt-day[open] .alt-day__body { animation: lift var(--dur-base) var(--ease) both; }
 .alt-day__body p { color: color-mix(in srgb, var(--fg) 82%, transparent); }
+/* Grey placeholder rectangles stand in for images that aren't ready yet */
+.alt-day__art, .alt-slide { display: block; background: var(--bg-2); border: 1px solid var(--line); }
+.alt-day__art { aspect-ratio: 462 / 280; border-radius: var(--radius-md); }
 .alt-day__body ul { display: grid; gap: 8px; font-size: var(--text-sm); color: var(--muted); }
 .alt-day__body li::before {
   content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px 2px;

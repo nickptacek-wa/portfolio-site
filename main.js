@@ -195,15 +195,28 @@
   // Small Czech flag, drawn so it looks the same everywhere (Windows shows flag emoji as letters)
   const FLAG_CZ = '<svg class="flag" viewBox="0 0 30 20" aria-hidden="true" focusable="false"><rect width="30" height="10" fill="#f4f4f4"/><rect y="10" width="30" height="10" fill="#d7141a"/><path d="M0 0l15 10L0 20z" fill="#11457e"/></svg>';
 
-  // Result section, shared by both layouts: label, bright lede, short follow-up. No images.
+  // Result section, shared by both layouts: label, bright lede, short follow-up, then a carousel.
+  // Slides are grey placeholder rectangles until final images are ready (one per result slide).
   const resultHTML = (s) => {
     const r = s.alt ? s.alt.result : { lede: s.result.text, text: '' };
     return `
+      <div class="alt alt--result">
         <section class="alt-sec">
           <h3 class="alt-label reveal">Result</h3>
           <p class="alt-lede alt-lede--bright reveal">${r.lede}</p>
           ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
-        </section>`;
+        </section>
+      </div>
+
+      <div class="story-carousel alt-carousel reveal" data-carousel>
+        <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
+          ${s.result.slides.map(() => '<div class="story-slide alt-slide"></div>').join('')}
+        </div>
+        <div class="story-carousel__nav">
+          <button class="btn story-carousel__btn" type="button" data-dir="-1" aria-label="Previous image">${icon('prev')}</button>
+          <button class="btn story-carousel__btn" type="button" data-dir="1" aria-label="Next image">${icon('next')}</button>
+        </div>
+      </div>`;
   };
 
   // Long-form case study: full-colour intro, then sections that fade in as they're reached
@@ -250,9 +263,7 @@
         </ol>
       </section>
 
-      <div class="alt">
-        ${resultHTML(s)}
-      </div>
+      ${resultHTML(s)}
 
       <div class="story-end grid">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
@@ -304,6 +315,7 @@
               <details class="alt-day" style="--dot: ${d.color};"${i === 0 ? ' open' : ''}>
                 <summary><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
                 <div class="alt-day__body">
+                  <span class="alt-day__art" aria-hidden="true"></span>
                   <p>${d.text}</p>
                   <ul>${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
                 </div>
@@ -311,8 +323,9 @@
           </div>
         </section>
 
-        ${resultHTML(s)}
       </div>
+
+      ${resultHTML(s)}
 
       <div class="alt alt--end">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
