@@ -89,8 +89,17 @@
             ],
           },
           result: {
-            lede: 'By the end of the workshop, my team and I developed a prototype of the Outreach mobile experience, securing buy-in from senior leadership.',
-            text: 'The approved direction was shared with customers, is guiding development, and is set to launch later this year.',
+            lede: 'By the end of the workshop, I had built an interactive prototype of the Outreach mobile experience and won senior leadership’s buy-in.',
+            stats: [
+              { value: '13', label: 'workflows prototyped' },
+              { value: '9', label: 'MVP workflows' },
+              { value: '43', label: 'unique screens' },
+            ],
+            outcomes: [
+              { title: 'Pitched to the C-suite', text: 'Won company-wide buy-in, backed by customer conversations.' },
+              { title: 'Set the foundation', text: 'Layout, information architecture, design system and visual direction for the first release.' },
+              { title: 'Guided the release', text: 'Handed off to global teams and supported the initial launch.' },
+            ],
           },
         },
       },
@@ -205,6 +214,8 @@
           <h3 class="alt-label reveal">Result</h3>
           <p class="alt-lede alt-lede--bright reveal">${r.lede}</p>
           ${r.text ? `<p class="alt-text reveal">${r.text}</p>` : ''}
+          ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}
+          ${r.outcomes ? `<ul class="alt-outcomes">${r.outcomes.map((o) => `<li class="reveal"><h4>${o.title}</h4><p>${o.text}</p></li>`).join('')}</ul>` : ''}
         </section>
       </div>
 
