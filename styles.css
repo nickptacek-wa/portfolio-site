@@ -531,8 +531,9 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case-menu { grid-column: 1 / 7; justify-self: start; position: relative; }
 .case-menu__btn {
   display: inline-flex; align-items: center; gap: 8px;
-  min-height: 38px; padding: 0 14px; border-radius: var(--radius-full);
-  font: 500 var(--text-md)/1 var(--sans); color: inherit;
+  /* Same treatment as the Close button (.btn) */
+  min-height: 46px; padding: 0 20px; border-radius: var(--radius-sm);
+  font: 500 var(--text-md)/1 var(--sans); letter-spacing: -0.005em; color: inherit;
   background: var(--soft); transition: background-color var(--dur-fast);
 }
 .case-menu__btn:hover, .case-menu.is-open .case-menu__btn { background: var(--soft-hover); }
@@ -568,8 +569,6 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case-menu__text small { font-size: var(--text-xs); color: var(--muted); }
 .case-menu__text strong { font: 600 var(--text-md)/1.25 var(--display); letter-spacing: -0.01em; }
 .case__actions { grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 8px; }
-/* Close matches the Case studies button: a soft pill */
-.case__close { min-height: 38px; padding: 0 16px; border-radius: var(--radius-full); font: 500 var(--text-md)/1 var(--sans); }
 
 /* Layout switch: "Layout 1 2" pill beside Close, shown only for case studies with a second layout */
 .case-version {
@@ -934,7 +933,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-meta li { gap: 12px; }
 .case--alt .alt-meta svg { width: 18px; height: 18px; }
 .case--alt .alt--intro .alt-hero { margin-top: 72px; }
-.case--alt .alt-sec { margin-top: 72px; }
+.case--alt .alt-sec { margin-top: clamp(96px, 12vw, 144px); }
 .case--alt .alt-lede {
   margin-top: 0;
   font: 400 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
@@ -942,7 +941,8 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .case--alt .alt-lede b, .case--alt .alt-lede--bright { color: var(--fg); }
 .case--alt .alt-text { margin-top: 32px; font-size: var(--text-lg); line-height: 1.55; color: color-mix(in srgb, var(--fg) 70%, transparent); }
-.case--alt .alt-rule { width: 100%; margin: 72px 0 0; border: 0; border-top: 1px solid var(--line); }
+.case--alt .alt-rule { display: none; }
+.case--alt .case__next { border-top: 0; padding-top: 0; margin-top: clamp(96px, 12vw, 144px); }
 
 .case--alt .alt-goals { margin-top: 56px; gap: clamp(16px, 3vw, 44px); }
 .case--alt .alt-goal { display: grid; gap: 12px; padding: 32px; }
@@ -1179,12 +1179,12 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 /* ---------- Key figures band (Layout 2): two big numbers, full width ---------- */
 .figs {
   position: relative; isolation: isolate; display: block; overflow: hidden;
-  width: 100vw; margin: 72px 0 0 calc(50% - 50vw); padding: 0;
+  width: 100vw; margin: clamp(72px, 9vw, 112px) 0 0 calc(50% - 50vw); padding: 0;
   height: clamp(240px, 21vw, 300px);
   border: 0;
   color: var(--fg); text-align: center;
 }
-.figs + .alt-sec { margin-top: 72px; }
+.case--alt .figs + .alt-sec { margin-top: clamp(96px, 12vw, 144px); }
 /* A soft purple glow behind the figures, faded out at the top and bottom so it melts into the page */
 .figs::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
