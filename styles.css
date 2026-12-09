@@ -925,7 +925,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-sec { margin-top: 72px; }
 .case--alt .alt-lede {
   margin-top: 0;
-  font: 600 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
+  font: 400 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
   color: color-mix(in srgb, var(--fg) 50%, transparent);
 }
 .case--alt .alt-lede b, .case--alt .alt-lede--bright { color: var(--fg); }
@@ -1009,7 +1009,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   .alt-cards { grid-template-columns: 1fr; }
 }
 
-.case--alt .alt--result .alt-lede { font: 500 var(--text-h4)/1.2 var(--sans); letter-spacing: var(--track-h4); }
+.case--alt .alt--result .alt-lede { font: 400 var(--text-h4)/1.2 var(--sans); letter-spacing: var(--track-h4); }
 .case--alt .alt--result .alt-text { line-height: 28px; }
 .case--alt .alt-figs { display: flex; flex-wrap: wrap; gap: 24px clamp(40px, 5vw, 72px); margin-top: 32px; border-top: 0; }
 .case--alt .alt-figs div { gap: 4px; padding-top: 0; }
@@ -1207,4 +1207,4 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 }
 
 /* Layout 2 section kickers: small caps above each section's lede */
-.case--alt .alt-kicker { margin: 0 0 18px; }
+.case--alt .alt-kicker { margin: 0 0 18px; font-size: 0.625rem; line-height: 18px; }
