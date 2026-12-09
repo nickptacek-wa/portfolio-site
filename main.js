@@ -303,30 +303,6 @@
       </span>
     </div>`;
 
-  // Goals and figures as one lock-up: each goal on the left, its number in an overlapping
-  // circle on the right (user goal ↔ 17%, business goal ↔ 94). Numbers roll up like the band.
-  const goalStatsHTML = (goals, stats) => `
-    <div class="gstats alt-wide">
-      <div class="gstats__goals">
-        ${goals.map((g) => `
-          <div class="gstats__goal reveal">
-            <p class="alt-label">${g.label}</p>
-            <h4>${g.title}</h4>
-            <p>${g.text}</p>
-          </div>`).join('')}
-      </div>
-      <div class="gstats__orbs reveal" data-figs role="group" aria-label="Key figures: ${stats.map((st) => `${st.value} ${st.text}`).join('; ')}">
-        ${stats.map((st, i) => {
-          const [, pre, num, post] = st.value.match(/^(\D*)(\d+)(.*)$/);
-          return `
-          <span class="gstats__orb gstats__orb--${i ? 'b' : 'a'}" aria-hidden="true">
-            <span class="figs__num" data-to="${num}">${pre}${[...num].map(() => `<span class="figs__digit"><span class="figs__col">${['', ...range(10)].map((d) => `<span>${d === '' ? '&nbsp;' : d}</span>`).join('')}</span></span>`).join('')}${post}</span>
-            <span class="gstats__text">${st.text}</span>
-          </span>`;
-        }).join('')}
-      </div>
-    </div>`;
-
   // Sprint timeline: day pills on a throughline. On phones the row scrolls sideways and the
   // arrows step one day at a time.
   const sprintHTML = (days, cls = '') => `
@@ -413,9 +389,17 @@
           <h3 class="alt-label alt-kicker reveal">Background</h3>
           <p class="alt-lede reveal">${a.background.lede}</p>
           <p class="alt-text reveal">${a.background.text}</p>
+          <div class="alt-goals">
+            ${a.background.goals.map((g) => `
+              <div class="alt-goal reveal">
+                <p class="alt-label">${g.label}</p>
+                <h4>${g.title}</h4>
+                <p>${g.text}</p>
+              </div>`).join('')}
+          </div>
         </section>
 
-        ${goalStatsHTML(a.background.goals, a.background.stats)}
+        ${figuresHTML(a.background.stats)}
 
         <section class="alt-sec" aria-label="Process">
           <h3 class="alt-label alt-kicker reveal">Process</h3>
