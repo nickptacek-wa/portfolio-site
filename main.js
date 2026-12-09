@@ -74,8 +74,8 @@
               { label: 'Business goal', title: 'Customers are asking, reps need it—mobile is a must.', text: 'Over 90 organizations requested a mobile app. It’s what customers expect—and they were ready to walk without it.' },
             ],
             stats: [
-              { value: '17%', text: 'of all users accessed Outreach from mobile devices' },
-              { value: '90+', text: 'organizations requested a mobile app' },
+              { value: '17%', text: 'of users accessed Outreach from mobile devices.' },
+              { value: '94', text: 'organizations requested a mobile app.' },
             ],
           },
           process: {
@@ -286,6 +286,24 @@
       </div>`;
   };
 
+  // Key figures: a full-width band on faint grid lines. Numbers roll up from 1 when the band
+  // comes into view; clicking it switches to a gradient treatment and rolls them again.
+  // Each digit is a column of blank + 0-9 that slides to the right place.
+  const figuresHTML = (stats) => `
+    <button type="button" class="figs reveal" data-figs aria-pressed="false" aria-label="Key figures: ${stats.map((st) => `${st.value} ${st.text}`).join('; ')}. Switch style">
+      <span class="figs__grid" aria-hidden="true"></span>
+      <span class="figs__row" aria-hidden="true">
+        ${stats.map((st) => {
+          const [, pre, num, post] = st.value.match(/^(\D*)(\d+)(.*)$/);
+          return `
+          <span class="figs__item">
+            <span class="figs__num" data-to="${num}">${pre}${[...num].map(() => `<span class="figs__digit"><span class="figs__col">${['', ...range(10)].map((d) => `<span>${d === '' ? '&nbsp;' : d}</span>`).join('')}</span></span>`).join('')}${post}</span>
+            <span class="figs__text">${st.text}</span>
+          </span>`;
+        }).join('')}
+      </span>
+    </button>`;
+
   // Sprint timeline: day pills on a throughline. On phones the row scrolls sideways and the
   // arrows step one day at a time.
   const sprintHTML = (days, cls = '') => `
@@ -379,7 +397,7 @@
           </div>
         </section>
 
-        <hr class="alt-rule">
+        ${figuresHTML(a.background.stats)}
 
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
@@ -864,6 +882,7 @@
       setupGlow(body);
       setupSprintLine(body);
       setupSprintNav(body);
+      setupFigures(body);
       $('[data-next-case]', body).addEventListener('click', () => {
         renderCase((caseIndex + 1) % PROJECTS.length);
         dialog.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -904,6 +923,58 @@
         });
       }, { root: dialog, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       els.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Key figures: count up from 1 with an ease-out; each digit column slides to its digit
+    function setupFigures(scope) {
+      const band = $('[data-figs]', scope);
+      if (!band) return;
+      const nums = $$('.figs__num', band);
+      // Each digit's own width (in em), so narrow digits like 1 sit tight as the numbers roll
+      // (measured once the overlay is open; while it's closed everything measures 0)
+      let widths = null;
+      const measure = () => {
+        const probe = document.createElement('span');
+        probe.style.cssText = 'position:absolute;visibility:hidden;white-space:pre';
+        nums[0].appendChild(probe);
+        const fs = parseFloat(getComputedStyle(nums[0]).fontSize);
+        const w = range(10).map((d) => { probe.textContent = String(d); return probe.getBoundingClientRect().width / fs; });
+        probe.remove();
+        return w[1] > 0 ? w : null;
+      };
+      const show = (el, v) => {
+        if (!widths) widths = measure();
+        const digits = $$('.figs__digit', el);
+        const str = String(v).padStart(digits.length, ' ');
+        digits.forEach((d, k) => {
+          const ch = str[k];
+          const pos = ch === ' ' ? 0 : Number(ch) + 1;
+          d.classList.toggle('is-blank', ch === ' ');
+          d.style.width = ch === ' ' ? '0' : widths ? `${widths[Number(ch)].toFixed(3)}em` : '';
+          $('.figs__col', d).style.transform = `translateY(${-pos}em)`;
+        });
+      };
+      let raf = 0;
+      const roll = () => {
+        cancelAnimationFrame(raf);
+        if (reduced()) { nums.forEach((el) => show(el, Number(el.dataset.to))); return; }
+        const t0 = performance.now(), dur = 1400;
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          const e = 1 - Math.pow(1 - t, 4);
+          nums.forEach((el) => { const to = Number(el.dataset.to); show(el, Math.max(1, Math.round(1 + (to - 1) * e))); });
+          if (t < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      };
+      nums.forEach((el) => show(el, reduced() ? Number(el.dataset.to) : 1));
+      const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { roll(); io.disconnect(); } }, { root: dialog, threshold: 0.5 });
+      io.observe(band);
+      band.addEventListener('click', () => {
+        const on = band.getAttribute('aria-pressed') !== 'true';
+        band.setAttribute('aria-pressed', String(on));
+        roll();
+      });
     }
 
     // Timeline arrows (phones): scroll one day at a time; each arrow turns off at its end
