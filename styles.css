@@ -568,7 +568,8 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case-menu__text small { font-size: var(--text-xs); color: var(--muted); }
 .case-menu__text strong { font: 600 var(--text-md)/1.25 var(--display); letter-spacing: -0.01em; }
 .case__actions { grid-column: 7 / 13; justify-self: end; display: flex; align-items: center; gap: 8px; }
-.case__close { min-height: 38px; padding: 0 16px; font-size: var(--text-sm); }
+/* Close matches the Case studies button: a soft pill */
+.case__close { min-height: 38px; padding: 0 16px; border-radius: var(--radius-full); font: 500 var(--text-md)/1 var(--sans); }
 
 /* Layout switch: "Layout 1 2" pill beside Close, shown only for case studies with a second layout */
 .case-version {
