@@ -936,20 +936,66 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-goal h4 { margin: 0; font: 400 var(--text-lg)/1.55 var(--sans); letter-spacing: 0; color: var(--fg); }
 .case--alt .alt-goal p:last-child { line-height: 1.55; }
 
-.case--alt .alt-process__art {
-  margin-top: 32px; aspect-ratio: 720 / 395;
-  border-radius: var(--radius-md); background: var(--bg-2); border: 1px solid var(--line);
+/* Process: a day strip and principle cards. Dark containers with a fine stroke that is
+   brighter along the top edge, a faint inner highlight, and a glow that follows the pointer. */
+.alt-strip, .alt-cards li {
+  --stroke: color-mix(in srgb, var(--fg) 10%, transparent);
+  --stroke-top: color-mix(in srgb, var(--fg) 22%, transparent);
+  border: 1px solid transparent; border-radius: var(--radius-lg);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--fg) 4%, var(--bg-2)), var(--bg-2)) padding-box,
+    linear-gradient(180deg, var(--stroke-top), var(--stroke) 40%) border-box;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 6%, transparent), 0 12px 32px -16px rgba(0, 0, 0, 0.5);
 }
-.case--alt .alt-days { margin-top: 44px; border-top: 0; }
-.case--alt .alt-day { border-bottom: 0; }
-.case--alt .alt-day + .alt-day { border-top: 1px solid var(--line); }
-.case--alt .alt-day summary { gap: 12px; min-height: 0; padding: 16px 0; }
-.case--alt .alt-day:first-child summary { padding-top: 0; }
-.case--alt .alt-day__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--dot); }
-.case--alt .alt-day__label { font-size: 0.625rem; line-height: 18.6px; }
-.case--alt .alt-day__name { font: 600 var(--text-h6)/18px var(--sans); color: var(--fg); }
-.case--alt .alt-day summary svg { color: var(--muted); }
-.case--alt .alt-day__body { padding: 0 0 20px 20px; }
+.alt-strip > li, .alt-cards li { position: relative; isolation: isolate; }
+/* Pointer glow: a soft light in the fill, and a brighter rim where the stroke is near */
+.alt-strip > li::before, .alt-cards li::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(240px circle at var(--gx, -999px) var(--gy, -999px), color-mix(in srgb, var(--fg) 6%, transparent), transparent 70%);
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease);
+}
+.alt-cards li::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: radial-gradient(180px circle at var(--gx, -999px) var(--gy, -999px), color-mix(in srgb, var(--fg) 40%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity var(--dur-fast) var(--ease);
+}
+.alt-strip:hover > li::before, .alt-cards:hover li::before, .alt-cards:hover li::after { opacity: 1; }
+
+/* Day strip: four cells in one container, split by fine rules; each day's colour lights its top edge */
+.alt-strip, .alt-cards { list-style: none; padding: 0; }
+.alt-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 48px; overflow: hidden; }
+.alt-strip > li { padding: 24px 24px 28px; }
+.alt-strip > li + li { border-left: 1px solid var(--stroke); }
+.alt-strip > li { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--dot) 70%, transparent), transparent) top / 100% 1px no-repeat; }
+.alt-strip__day {
+  display: flex; align-items: center; gap: 8px;
+  font: 500 0.625rem/18px var(--sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted);
+}
+.alt-strip__day span { width: 6px; height: 6px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dot) 18%, transparent), 0 0 10px var(--dot); }
+.alt-strip h4 { margin: 14px 0 6px; font: 600 var(--text-h5)/var(--leading-h5) var(--sans); color: var(--fg); }
+.alt-strip p:last-child { font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
+
+/* Principle cards */
+.case--alt .alt-cards__label { margin-top: 48px; font: 500 var(--text-xs)/1 var(--sans); letter-spacing: var(--track-caps); text-transform: uppercase; color: var(--muted); }
+.alt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.alt-cards li { padding: 24px 24px 28px; }
+.alt-cards__num {
+  display: inline-grid; place-items: center; min-width: 28px; height: 22px; padding: 0 6px;
+  border: 1px solid var(--stroke); border-radius: var(--radius-sm);
+  font: 500 var(--text-xs)/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted);
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+.alt-cards h4 { margin: 20px 0 6px; font: 600 var(--text-h5)/var(--leading-h5) var(--sans); color: var(--fg); }
+.alt-cards p { font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
+
+@media (max-width: 720px) {
+  .alt-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alt-strip > li, .alt-cards li { padding: 18px 18px 22px; }
+  .alt-strip > li:nth-child(3) { border-left: 0; }
+  .alt-strip > li:nth-child(n + 3) { border-top: 1px solid var(--stroke); }
+  .alt-cards { grid-template-columns: 1fr; }
+}
 
 .case--alt .alt--result .alt-lede { font: 500 var(--text-h4)/1.2 var(--sans); letter-spacing: var(--track-h4); }
 .case--alt .alt--result .alt-text { line-height: 28px; }

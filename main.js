@@ -81,11 +81,16 @@
           process: {
             lede: 'In a weeklong design sprint in Prague, <b>I co-led Outreach’s design team to define the vision for their first mobile app.</b>',
             text: 'My role was to help facilitate the sessions, work through the asks, help create driving principles, create a design system, and work with the team as the main production / creative director.',
+            principles: [
+              { title: 'Workflows, not features', text: 'Focus on what matters most to a rep on the move.' },
+              { title: 'Personal by default', text: 'A tailored experience drives adoption.' },
+              { title: 'Built for reps, not managers', text: 'Value for AEs and field reps comes first.' },
+            ],
             days: [
-              { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
-              { label: 'Day 2', name: 'Strategy', color: 'var(--day-3)', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', items: ['Bubble mapping', 'Defined MVP scope', 'App sitemap (IA and navigation)'] },
-              { label: 'Day 3', name: 'Concept development', color: 'var(--day-4)', text: 'Leveraging customer interviews and prior exercises, we identified and developed core workflows to support on-the-go sales professionals.', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
-              { label: 'Days 4–5', name: 'Refinement', color: 'var(--day-5)', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity, then focused on the key workflows that fit our principles and user needs.', items: ['Key screen wireframes', 'V1 prototyping'] },
+              { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', outcome: 'Research, competitors and our design principles', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
+              { label: 'Day 2', name: 'Strategy', color: 'var(--day-3)', outcome: 'MVP scope, key workflows and the app sitemap', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', items: ['Bubble mapping', 'Defined MVP scope', 'App sitemap (IA and navigation)'] },
+              { label: 'Day 3', name: 'Concept development', color: 'var(--day-4)', outcome: 'Core workflows mapped, ideas converged', text: 'Leveraging customer interviews and prior exercises, we identified and developed core workflows to support on-the-go sales professionals.', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+              { label: 'Days 4–5', name: 'Refinement', color: 'var(--day-5)', outcome: 'Key screen wireframes and the V1 prototype', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity, then focused on the key workflows that fit our principles and user needs.', items: ['Key screen wireframes', 'V1 prototyping'] },
             ],
           },
           result: {
@@ -323,17 +328,23 @@
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
-          <div class="alt-process__art reveal" aria-hidden="true"></div>
-          <div class="alt-days reveal">
+          <ol class="alt-strip alt-wide reveal" aria-label="Sprint days" data-glow>
             ${a.process.days.map((d) => `
-              <details class="alt-day" style="--dot: ${d.color};">
-                <summary><span class="alt-day__dot" aria-hidden="true"></span><span class="alt-day__label">${d.label}</span><span class="alt-day__name">${d.name}</span>${CHEVRON}</summary>
-                <div class="alt-day__body">
-                  <p>${d.text}</p>
-                  <ul>${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
-                </div>
-              </details>`).join('')}
-          </div>
+              <li style="--dot: ${d.color};">
+                <p class="alt-strip__day"><span aria-hidden="true"></span>${d.label}</p>
+                <h4>${d.name}</h4>
+                <p>${d.outcome}</p>
+              </li>`).join('')}
+          </ol>
+          <p class="alt-cards__label alt-wide reveal">Design principles</p>
+          <ul class="alt-cards alt-wide reveal" data-glow>
+            ${a.process.principles.map((pr, i) => `
+              <li>
+                <span class="alt-cards__num">0${i + 1}</span>
+                <h4>${pr.title}</h4>
+                <p>${pr.text}</p>
+              </li>`).join('')}
+          </ul>
         </section>
 
         <hr class="alt-rule">
@@ -742,6 +753,7 @@
         </div>`;
       revealIn(body);
       setupCarousel(body);
+      setupGlow(body);
       setupSprintLine(body);
       $('[data-next-case]', body).addEventListener('click', () => {
         renderCase((caseIndex + 1) % PROJECTS.length);
@@ -865,6 +877,19 @@
         centre(slides[Math.floor(slides.length / 2)], false);
         mark();
       }));
+    }
+
+    function setupGlow(scope) {
+      if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      scope.querySelectorAll('[data-glow]').forEach((group) => {
+        group.addEventListener('pointermove', (e) => {
+          for (const el of group.children) {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty('--gx', `${e.clientX - r.left}px`);
+            el.style.setProperty('--gy', `${e.clientY - r.top}px`);
+          }
+        });
+      });
     }
 
     function setupCarousel(scope) {
