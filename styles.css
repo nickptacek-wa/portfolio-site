@@ -1235,8 +1235,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .gstats__orbs { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1 / 1.15; justify-self: end; }
 .gstats__orb {
   position: absolute; display: grid; place-content: center; justify-items: center; gap: 8px;
-  border-radius: 50%; text-align: center; padding: 10%; color: var(--fg);
-  min-height: 0; overflow: hidden; /* keep a true circle: content never stretches the height */
+  border-radius: 50%; text-align: center; padding: 14%; color: var(--fg);
   border: 1px solid transparent;
   background:
     radial-gradient(90% 90% at 30% 20%, color-mix(in srgb, var(--c1) 14%, var(--bg)), var(--bg) 70%) padding-box,
@@ -1247,8 +1246,6 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .gstats__orb--b { --c1: var(--day-4); --c2: var(--day-5); right: 0; bottom: 0; width: 54%; aspect-ratio: 1; }
 .gstats__orb:hover { box-shadow: 0 0 40px -12px color-mix(in srgb, var(--c2) 60%, transparent); }
 .gstats__orb .figs__num { font-size: clamp(2.25rem, 1.8rem + 2vw, 3.25rem); }
-.gstats__orb--b { padding: 6%; }
-.gstats__orb--b .gstats__text { max-width: 16ch; }
 .gstats__orb--b .figs__num { font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); }
 .gstats__text { max-width: 18ch; font-size: var(--text-xs); line-height: 1.4; color: var(--muted); text-wrap: balance; }
 @media (max-width: 760px) {
