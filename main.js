@@ -374,6 +374,7 @@
     return `
       <div class="alt alt--intro">
         <header class="alt-intro">
+          <p class="alt-label alt-kicker reveal">${s.client}</p>
           <h2 class="alt-title reveal" id="case-title">${p.title}</h2>
           <div class="alt-meta reveal">${list(a.roles)}${list(a.facts)}</div>
         </header>
