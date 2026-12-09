@@ -385,7 +385,7 @@
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
-          ${sprintHTML(s.sprint.days, ' alt-wide')}
+          ${sprintHTML(s.sprint.days)}
           <p class="alt-cards__label alt-wide reveal">Design principles</p>
           <ul class="alt-cards alt-wide reveal" data-glow>
             ${a.process.principles.map((pr, i) => `

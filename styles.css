@@ -696,10 +696,11 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .sprint {
   width: 100%; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; list-style: none;
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
-  text-align: center;
+  text-align: left;
 }
 .sprint-day { display: grid; align-content: start; gap: 14px; transition: opacity var(--dur-fast) var(--ease); }
-.sprint-day__label { font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
+.sprint-day { --inset: 19px; }
+.sprint-day__label { padding-left: var(--inset); font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
 .sprint-day__pill {
   position: relative; isolation: isolate;
   display: block; padding: 15px 18px; line-height: 18px; border-radius: var(--radius-md);
@@ -727,10 +728,11 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   mask-image: linear-gradient(90deg, transparent calc(var(--mx, 50%) - 280px), #000 var(--mx, 50%), transparent calc(var(--mx, 50%) + 280px));
 }
 .sprint.is-lit::after { opacity: 1; }
-.sprint-day__items { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+.sprint-day__items { margin: 0; padding: 0 0 0 var(--inset); list-style: none; display: grid; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
 .sprint-day__items li { transition: color var(--dur-fast) var(--ease); }
+.sprint-day__items li { position: relative; padding-left: 14px; }
 .sprint-day__items li::before {
-  content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 10px 2px 0; border-radius: 50%;
+  content: ""; position: absolute; left: 0; top: 0.65em; width: 4px; height: 4px; border-radius: 50%;
   background: linear-gradient(90deg, var(--c1), var(--c2)); opacity: 0.6; vertical-align: middle;
 }
 
@@ -1157,5 +1159,5 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   }
 }
 
-/* Layout 2: the sprint timeline sits under the Process heading, at the wider image width */
+/* Layout 2: the sprint timeline sits under the Process heading, in the text column */
 .case--alt .sprint-wrap .sprint { margin-top: 56px; }
