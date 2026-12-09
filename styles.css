@@ -1207,5 +1207,46 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .figs__row { position: static; grid-template-columns: 1fr; row-gap: 40px; }
 }
 
+/* ---------- Goals + figures lock-up (Layout 2): goals left, overlapping number circles right ---------- */
+.gstats {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(32px, 5vw, 72px); margin-top: 72px;
+}
+.gstats + .alt-sec { margin-top: 88px; }
+.gstats__goals { display: grid; gap: 48px; }
+.gstats__goal { display: grid; gap: 10px; }
+.gstats__goal .alt-label { margin: 0 0 4px; font-size: 0.625rem; line-height: 18px; }
+.gstats__goal h4 { margin: 0; font: 500 var(--text-h4)/1.3 var(--sans); letter-spacing: -0.01em; color: var(--fg); text-wrap: balance; }
+.gstats__goal p:last-child { font-size: var(--text-md); line-height: 1.6; color: var(--muted); }
+
+/* Two circles, the second overlapping the first's lower right */
+.gstats__orbs { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1.15; justify-self: center; }
+.gstats__orb {
+  position: absolute; display: grid; place-content: center; justify-items: center; gap: 10px;
+  border-radius: 50%; text-align: center; padding: 12%;
+}
+.gstats__orb--a {
+  top: 0; left: 0; width: 72%; aspect-ratio: 1;
+  color: #fff;
+  background: radial-gradient(120% 120% at 30% 20%, var(--outreach-glow), var(--outreach-a) 60%);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 22%, transparent), 0 30px 80px -30px color-mix(in srgb, var(--outreach-glow) 60%, transparent);
+}
+.gstats__orb--b {
+  right: 0; bottom: 0; width: 54%; aspect-ratio: 1;
+  color: var(--fg);
+  background: color-mix(in srgb, var(--outreach-b) 18%, color-mix(in srgb, var(--bg-2) 70%, transparent));
+  border: 1px solid color-mix(in srgb, var(--outreach-b) 35%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.gstats__orb .figs__num { font-size: clamp(2.75rem, 2rem + 3vw, 4.5rem); }
+.gstats__orb--b .figs__num { font-size: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem); }
+.gstats__text { max-width: 20ch; font-size: var(--text-sm); line-height: 1.4; text-wrap: balance; }
+.gstats__orb--a .gstats__text { color: color-mix(in srgb, #fff 82%, transparent); }
+.gstats__orb--b .gstats__text { color: var(--muted); }
+@media (max-width: 760px) {
+  .gstats { grid-template-columns: 1fr; gap: 48px; }
+  .gstats__orbs { max-width: 340px; }
+}
+
 /* Layout 2 section kickers: small caps above each section's lede */
 .case--alt .alt-kicker { margin: 0 0 18px; font-size: 0.625rem; line-height: 18px; }
