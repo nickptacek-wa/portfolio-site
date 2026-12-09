@@ -986,10 +986,34 @@
         prev.disabled = row.scrollLeft <= 2;
         next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
       };
+      // Stops: each day's start, with the last one clamped to the end of the row, so every
+      // click moves exactly one day and the last day arrives with the previous one peeking in
+      const stops = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        const pad = parseFloat(getComputedStyle(row).paddingLeft) || 0;
+        return $$('.sprint-day', row).map((d) => Math.min(max, d.offsetLeft - row.offsetLeft - pad));
+      };
+      // A short, gentle ease in and out (snapping is paused while it runs)
+      let anim = 0;
+      const glide = (to) => {
+        cancelAnimationFrame(anim);
+        if (reduced()) { row.scrollLeft = to; return; }
+        const from = row.scrollLeft, t0 = performance.now(), dur = 520;
+        const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+        row.style.scrollSnapType = 'none';
+        const tick = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          row.scrollLeft = from + (to - from) * ease(t);
+          if (t < 1) anim = requestAnimationFrame(tick);
+          else row.style.scrollSnapType = '';
+        };
+        anim = requestAnimationFrame(tick);
+      };
       $$('[data-sprint-dir]', wrap).forEach((b) => b.addEventListener('click', () => {
-        const day = $('.sprint-day', row);
-        const step = day.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 12);
-        row.scrollBy({ left: Number(b.dataset.sprintDir) * step, behavior: reduced() ? 'auto' : 'smooth' });
+        const st = stops();
+        const here = st.reduce((best, x, k) => (Math.abs(x - row.scrollLeft) < Math.abs(st[best] - row.scrollLeft) ? k : best), 0);
+        const k = Math.max(0, Math.min(st.length - 1, here + Number(b.dataset.sprintDir)));
+        glide(st[k]);
       }));
       row.addEventListener('scroll', sync, { passive: true });
       addEventListener('resize', sync, { passive: true });
