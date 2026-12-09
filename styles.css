@@ -702,7 +702,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .sprint-day__label { font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
 .sprint-day__pill {
   position: relative; isolation: isolate;
-  display: block; padding: 11px 14px; border-radius: var(--radius-md);
+  display: block; padding: 11px 14px; line-height: 18px; border-radius: var(--radius-md);
   font: 500 var(--text-md)/1.2 var(--sans); color: var(--fg);
   border: 1px solid transparent;
   background:
@@ -1085,9 +1085,26 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .story-intro { padding-block: 110px 56px; align-items: end; }
   .story-intro__text { grid-column: 1 / -1; }
   .story-intro::after { background: linear-gradient(to bottom, transparent 70%, var(--bg) 100%); }
-  /* Timeline stacks into a vertical list on phones */
-  .sprint { grid-template-columns: 1fr; gap: 28px; }
+  /* Timeline becomes a row that scrolls sideways, edge to edge. Each day draws its own piece
+     of the grey line through its box, and the first and last reach the screen edges, so the
+     line still runs in from the side. */
+  .sprint {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(62vw, 240px);
+    gap: 12px; width: 100vw; margin-left: calc(50% - 50vw);
+    padding: 4px var(--m) 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--m); scrollbar-width: none;
+  }
+  .sprint::-webkit-scrollbar { display: none; }
   .sprint::before, .sprint::after { display: none; }
+  .sprint-day { position: relative; isolation: isolate; scroll-snap-align: start; }
+  .sprint-day__label { line-height: 18px; }
+  .sprint-day::before {
+    /* Pill centre: label 18px + 14px gap + half of the 42px pill */
+    content: ""; position: absolute; z-index: -1; top: 53px; height: 1px;
+    left: -12px; right: 0; background: color-mix(in srgb, var(--fg) 20%, transparent);
+  }
+  .sprint-day:first-child::before { left: calc(-1 * var(--m)); }
+  .sprint-day:last-child::before { right: calc(-1 * var(--m)); }
   .story-steps { grid-template-columns: 1fr; }
   /* First slide starts on the page margin; the next one peeks in at the edge */
   .story-center { grid-template-columns: minmax(0, 1fr); }
@@ -1138,3 +1155,6 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
     transition-delay: 0s !important;
   }
 }
+
+/* Layout 2: the sprint timeline sits under the Process heading, at the wider image width */
+.case--alt .sprint { margin-top: 56px; }

@@ -374,12 +374,12 @@
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
-          <ol class="alt-strip alt-wide reveal" aria-label="Sprint days" data-glow>
-            ${a.process.days.map((d) => `
-              <li style="--dot: ${d.color};">
-                <p class="alt-strip__day"><span aria-hidden="true"></span>${d.label}</p>
-                <h4>${d.name}</h4>
-                <p>${d.outcome}</p>
+          <ol class="sprint alt-wide reveal" aria-label="Sprint timeline">
+            ${s.sprint.days.map((d, i) => `
+              <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
+                <span class="sprint-day__label">${d.label}</span>
+                <span class="sprint-day__pill">${d.name}</span>
+                <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
               </li>`).join('')}
           </ol>
           <p class="alt-cards__label alt-wide reveal">Design principles</p>
