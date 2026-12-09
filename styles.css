@@ -926,7 +926,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   font: 600 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
   color: color-mix(in srgb, var(--fg) 50%, transparent);
 }
-.case--alt .alt-lede b { color: var(--fg); }
+.case--alt .alt-lede b, .case--alt .alt-lede--bright { color: var(--fg); }
 .case--alt .alt-text { margin-top: 32px; font-size: var(--text-lg); line-height: 1.55; color: color-mix(in srgb, var(--fg) 70%, transparent); }
 .case--alt .alt-rule { width: 100%; margin: 72px 0 0; border: 0; border-top: 1px solid var(--line); }
 
@@ -988,6 +988,16 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .alt-cards h4 { margin: 20px 0 6px; font: 600 var(--text-h5)/var(--leading-h5) var(--sans); color: var(--fg); }
 .alt-cards p { font-size: var(--text-sm); line-height: 1.5; color: var(--muted); }
+
+/* Subtitle under a Layout 2 title */
+.case--alt .alt-sub { margin-top: 20px; font: 400 var(--text-h4)/1.35 var(--sans); letter-spacing: -0.01em; color: var(--muted); text-wrap: pretty; }
+.case--alt .alt-intro .alt-sub + .alt-meta { margin-top: 32px; }
+/* Result outcomes: the same cards, two across */
+.alt-cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.case--alt .alt--result .alt-cards { margin-top: 40px; }
+.case--alt .alt-cards:not(:has(.alt-cards__num)) h4 { margin-top: 0; }
+/* Details still to fill in, shown as [brackets] with a dashed underline */
+.is-todo { color: var(--muted); text-decoration: underline dashed color-mix(in srgb, var(--fg) 35%, transparent); text-underline-offset: 3px; }
 
 @media (max-width: 720px) {
   .alt-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }

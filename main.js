@@ -124,7 +124,7 @@
       grade: { deep: '#0b0f19', mid: '#28344d', light: '#b4c3e0', lx: 0.2, ly: 0.15, s1: '#1d2638', s2: '#111726', ui: '#dfe6f5', accent: '#9fb7e8', edge: '#c9d6f0', card: '#eef2fb', ink: '#1a2236' },
     },
     {
-      title: 'AI-powered summaries for meetings',
+      title: 'Meeting summaries that fit how you work',
       image: 'images/summaries-hero.webp',
       alt: 'A meeting summary view with a menu for choosing the summary template.',
       kind: 'AI feature',
@@ -133,6 +133,52 @@
       lede: 'Summaries that capture what was decided in a meeting and what happens next, ready the moment the call ends.',
       challenge: 'After calls, people rewatched recordings or relied on memory to write follow-ups, and important details slipped through.',
       approach: 'We designed summaries around decisions and next steps rather than transcripts, with clear signals for what the AI generated and easy ways to correct it.',
+      // Layout 2 showcase. Square brackets are details still to fill in.
+      show: {
+        sub: 'Custom AI summaries for users, and a reusable summarization framework for the platform.',
+        roles: [['compass', '[Role]']],
+        facts: [['flag', '[Team / partners]'], ['calendar', '[Timeline]']],
+        sections: [
+          {
+            name: 'Background',
+            lede: 'Kaia’s sidebar gives users the high-level picture of a recorded meeting, <b>but its summaries were one-size-fits-all.</b>',
+            text: 'Kaia is Outreach’s recorded meeting tool. Its sidebar holds insights, key data points and a way to ask AI about the call. It had fallen behind, and customer feedback kept raising the same problem: to find what mattered, users had to ask the AI or search the transcript.',
+            goals: [
+              { label: 'User goal', title: 'Put what matters up front.', text: 'So nobody has to dig through the transcript to find it.' },
+              { label: 'Platform goal', title: 'Build summarization once.', text: 'As a reusable pattern, instead of every team creating its own.' },
+            ],
+          },
+          {
+            name: 'Process',
+            lede: 'I designed a summary creator from scratch, <b>and built it with engineering as a pattern the whole platform could reuse.</b>',
+            strip: [
+              { label: 'Step 1', name: 'Prioritize the feedback', color: 'var(--day-1)', text: 'Sorted customer requests by [criteria] into a clear order of work.' },
+              { label: 'Step 2', name: 'Summary creator', color: 'var(--day-3)', text: 'Prompts shape each summary, like a Typeform for meetings. Tested and iterated with [users].' },
+              { label: 'Step 3', name: 'Designed for reuse', color: 'var(--day-4)', text: 'A repeatable pattern with engineering, plus guidelines for teams, including utterance handling.' },
+              { label: 'Step 4', name: 'User and org control', color: 'var(--day-5)', text: 'Users set their own default. Organizations manage what their teams can use.' },
+            ],
+            cards: {
+              label: 'Foundational improvements',
+              items: [
+                { title: 'Readability', text: 'Insights that are easier to scan.' },
+                { title: 'Visual refresh', text: 'A sidebar brought up to modern standards.' },
+                { title: 'Language support', text: 'Summaries for global teams.' },
+              ],
+            },
+          },
+        ],
+        result: {
+          lede: 'The result: <b>AI summaries that could show up across the platform without being rebuilt.</b>',
+          text: 'We didn’t track success metrics for this project, but the framework’s value across the platform was a key part of my promotion to [title].',
+          outcomes: [
+            { title: 'Reusable framework', text: 'Built with engineering and adopted by [teams / surfaces].' },
+            { title: 'Custom summaries', text: 'At the user and organization level, with defaults.' },
+            { title: 'Shared guidelines', text: 'Including utterance handling, so every team starts from the same foundation.' },
+            { title: 'Modern sidebar', text: 'Better readability and language support.' },
+          ],
+          slides: 3,
+        },
+      },
       scene: 'meeting',
       grade: { deep: '#160d07', mid: '#47291a', light: '#f0b277', lx: 0.72, ly: 0.22, s1: '#24170e', s2: '#140c07', ui: '#f6e6d4', accent: '#e08a4a', edge: '#f3c79c', card: '#f6ece0', ink: '#2a1a10' },
     },
@@ -351,6 +397,89 @@
       </div>
 
       ${resultHTML(s, true)}
+
+      <div class="alt alt--end">
+        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
+      </div>`;
+  }
+
+  // Layout 2 for every other case study. It reads `p.show` when the project has one; otherwise it
+  // builds a short version from the project's lede, challenge and approach, so each study shares
+  // the same shape: title and details, hero, sections split by rules, result and carousel.
+  function showHTML(p, next) {
+    const ROLE_ICONS = ['compass', 'pen', 'lightbulb', 'rocket'];
+    const sh = p.show || {
+      sub: p.lede,
+      roles: p.roles.map((r, i) => [ROLE_ICONS[i % ROLE_ICONS.length], r]),
+      facts: [['layout', p.platform], ['search', p.kind]],
+      sections: [
+        { name: 'Background', lede: p.challenge },
+        { name: 'Process', lede: p.approach },
+      ],
+      result: { lede: OUTCOME_TODO, slides: 3 },
+    };
+    const list = (rows) => `<ul>${rows.map(([k, t]) => `<li>${icon(k)}<span>${t}</span></li>`).join('')}</ul>`;
+    const brackets = (t) => t.replace(/\[[^\]]+\]/g, (m) => `<span class="is-todo">${m}</span>`);
+    const cards = (items, numbered, extra = '') => `
+      <ul class="alt-cards${extra} alt-wide reveal" data-glow>
+        ${items.map((c, i) => `
+          <li>
+            ${numbered ? `<span class="alt-cards__num">0${i + 1}</span>` : ''}
+            <h4>${c.title}</h4>
+            <p>${brackets(c.text)}</p>
+          </li>`).join('')}
+      </ul>`;
+    const section = (sec) => `
+        <section class="alt-sec" aria-label="${sec.name}">
+          <p class="alt-lede${sec.lede.includes('<b>') ? '' : ' alt-lede--bright'} reveal">${brackets(sec.lede)}</p>
+          ${sec.text ? `<p class="alt-text reveal">${brackets(sec.text)}</p>` : ''}
+          ${sec.goals ? `<div class="alt-goals">${sec.goals.map((g) => `
+            <div class="alt-goal reveal">
+              <p class="alt-label">${g.label}</p>
+              <h4>${g.title}</h4>
+              <p>${brackets(g.text)}</p>
+            </div>`).join('')}</div>` : ''}
+          ${sec.strip ? `<ol class="alt-strip alt-wide reveal" aria-label="Steps" data-glow>${sec.strip.map((d) => `
+            <li style="--dot: ${d.color};">
+              <p class="alt-strip__day"><span aria-hidden="true"></span>${d.label}</p>
+              <h4>${d.name}</h4>
+              <p>${brackets(d.text)}</p>
+            </li>`).join('')}</ol>` : ''}
+          ${sec.cards ? `<p class="alt-cards__label alt-wide reveal">${sec.cards.label}</p>${cards(sec.cards.items, true)}` : ''}
+        </section>`;
+    const r = sh.result;
+    return `
+      <div class="alt alt--intro">
+        <header class="alt-intro">
+          <h2 class="alt-title reveal" id="case-title">${p.title}</h2>
+          ${sh.sub ? `<p class="alt-sub reveal">${sh.sub}</p>` : ''}
+          <div class="alt-meta reveal">${brackets(list(sh.roles))}${brackets(list(sh.facts))}</div>
+        </header>
+
+        <figure class="alt-hero alt-wide reveal">
+          <span class="alt-hero__glow" aria-hidden="true"></span>
+          ${p.image ? pic({ src: p.image, alt: p.alt, w: 1600, h: 900 }, { eager: true }) : `<span class="still">${still(p)}</span>`}
+        </figure>
+
+        ${sh.sections.map(section).join('\n        <hr class="alt-rule">\n')}
+
+        <hr class="alt-rule">
+      </div>
+
+      <div class="alt alt--result">
+        <section class="alt-sec" aria-label="Result">
+          <p class="alt-lede${r.lede.includes('<b>') ? '' : ' alt-lede--bright'} reveal${r.lede === OUTCOME_TODO ? ' is-todo' : ''}">${brackets(r.lede)}</p>
+          ${r.text ? `<p class="alt-text reveal">${brackets(r.text)}</p>` : ''}
+          ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}
+        </section>
+        ${r.outcomes ? cards(r.outcomes, false, ' alt-cards--two') : ''}
+      </div>
+
+      <div class="story-carousel alt-carousel reveal" data-carousel>
+        <div class="story-carousel__track" role="region" aria-label="Result screens" tabindex="0">
+          ${range(r.slides || 3).map(() => '<div class="story-slide alt-slide"></div>').join('')}
+        </div>
+      </div>
 
       <div class="alt alt--end">
         <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
@@ -730,27 +859,12 @@
       caseIndex = i;
       menuItems.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
       const hasAlt = Boolean(p.story && p.story.alt);
-      const alt = hasAlt && storyVersion === 'b';
+      const alt = (hasAlt && storyVersion === 'b') || !p.story;
       versionBox.hidden = !hasAlt;
       versionBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.version === storyVersion)));
       dialog.classList.toggle('case--story', Boolean(p.story) && !alt);
       dialog.classList.toggle('case--alt', alt);
-      body.innerHTML = alt ? altStoryHTML(p, next) : p.story ? storyHTML(p, next) : `
-        <div class="case__media"><div class="case__frame">${media(p, { eager: true })}</div></div>
-        <header class="case__head grid">
-          <h2 class="case__title" id="case-title">${p.title}</h2>
-          <dl class="case__facts">
-            <div><dt>Role</dt><dd>${p.roles.join(', ')}</dd></div>
-            <div><dt>Platform</dt><dd>${p.platform}</dd></div>
-          </dl>
-          <p class="case__lede">${p.lede}</p>
-        </header>
-        <div class="case__sections grid">
-          <section class="case__section"><h3>The problem</h3><p>${p.challenge}</p></section>
-          <section class="case__section"><h3>How we approached it</h3><p>${p.approach}</p></section>
-          <section class="case__section is-todo"><h3>What changed</h3><p>${OUTCOME_TODO}</p></section>
-          <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
-        </div>`;
+      body.innerHTML = !p.story ? showHTML(p, next) : alt ? altStoryHTML(p, next) : storyHTML(p, next);
       revealIn(body);
       setupCarousel(body);
       setupGlow(body);
