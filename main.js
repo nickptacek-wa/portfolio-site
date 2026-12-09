@@ -268,7 +268,7 @@
     return `
       <div class="alt alt--result">
         <section class="alt-sec" aria-label="Result">
-          ${v2 ? '' : `${introArt()}<h3 class="alt-label reveal">Result</h3>`}
+          ${v2 ? '<h3 class="alt-label alt-kicker reveal">Result</h3>' : `${introArt()}<h3 class="alt-label reveal">Result</h3>`}
           <p class="alt-lede${r.stats ? '' : ' alt-lede--bright'} reveal">${r.lede}</p>
           ${v2 ? text + figs : figs + text}
           ${r.link && r.link.href ? `<a class="alt-link reveal" href="${r.link.href}" target="_blank" rel="noopener">${r.link.label} ${ARROW}</a>` : ''}
@@ -286,12 +286,11 @@
       </div>`;
   };
 
-  // Key figures: a full-width band on faint grid lines. Numbers roll up from 1 when the band
+  // Key figures: a full-width band. Numbers roll up from 1 when the band
   // comes into view; clicking it switches to a gradient treatment and rolls them again.
   // Each digit is a column of blank + 0-9 that slides to the right place.
   const figuresHTML = (stats) => `
     <button type="button" class="figs reveal" data-figs aria-pressed="false" aria-label="Key figures: ${stats.map((st) => `${st.value} ${st.text}`).join('; ')}. Switch style">
-      <span class="figs__grid" aria-hidden="true"></span>
       <span class="figs__row" aria-hidden="true">
         ${stats.map((st) => {
           const [, pre, num, post] = st.value.match(/^(\D*)(\d+)(.*)$/);
@@ -385,6 +384,7 @@
         </figure>
 
         <section class="alt-sec" aria-label="Background">
+          <h3 class="alt-label alt-kicker reveal">Background</h3>
           <p class="alt-lede reveal">${a.background.lede}</p>
           <p class="alt-text reveal">${a.background.text}</p>
           <div class="alt-goals">
@@ -400,6 +400,7 @@
         ${figuresHTML(a.background.stats)}
 
         <section class="alt-sec" aria-label="Process">
+          <h3 class="alt-label alt-kicker reveal">Process</h3>
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
           ${sprintHTML(s.sprint.days, ' alt-wide')}
@@ -443,6 +444,7 @@
       </ul>`;
     const section = (sec) => `
         <section class="alt-sec" aria-label="${sec.name}">
+          <h3 class="alt-label alt-kicker reveal">${sec.name}</h3>
           <p class="alt-lede${sec.lede.includes('<b>') ? '' : ' alt-lede--bright'} reveal">${brackets(sec.lede)}</p>
           ${sec.text ? `<p class="alt-text reveal">${brackets(sec.text)}</p>` : ''}
           ${sec.goals ? `<div class="alt-goals">${sec.goals.map((g) => `
@@ -480,6 +482,7 @@
 
       <div class="alt alt--result">
         <section class="alt-sec" aria-label="Result">
+          <h3 class="alt-label alt-kicker reveal">Result</h3>
           <p class="alt-lede${r.lede.includes('<b>') ? '' : ' alt-lede--bright'} reveal${r.lede === OUTCOME_TODO ? ' is-todo' : ''}">${brackets(r.lede)}</p>
           ${r.text ? `<p class="alt-text reveal">${brackets(r.text)}</p>` : ''}
           ${r.stats ? `<dl class="alt-figs reveal">${r.stats.map((st) => `<div><dt>${st.label}</dt><dd>${st.value}</dd></div>`).join('')}</dl>` : ''}

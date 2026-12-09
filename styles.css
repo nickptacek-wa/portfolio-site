@@ -1162,22 +1162,15 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 /* Layout 2: the sprint timeline sits under the Process heading, at the wider image width */
 .case--alt .sprint-wrap .sprint { margin-top: 56px; }
 
-/* ---------- Key figures band (Layout 2): two big numbers on faint grid lines ---------- */
+/* ---------- Key figures band (Layout 2): two big numbers, full width ---------- */
 .figs {
   position: relative; isolation: isolate; display: block; overflow: hidden;
   width: 100vw; margin: 72px 0 0 calc(50% - 50vw); padding: 0;
   height: clamp(240px, 21vw, 300px);
-  border: 0; border-block: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
+  border: 0;
   background: transparent; color: var(--fg); font: inherit; text-align: center; cursor: pointer;
 }
 .figs + .alt-sec { margin-top: 72px; }
-/* Grid lines at the image column (880) and the content width (1229) */
-.figs__grid, .figs__grid::before {
-  position: absolute; inset: 0 auto; left: 50%; translate: -50% 0; z-index: -1; pointer-events: none;
-  border-inline: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
-}
-.figs__grid { width: min(880px, 100% - 2 * var(--m)); }
-.figs__grid::before { content: ""; width: min(1229px, 100vw - 2 * var(--m)); left: 50%; }
 /* Gradient treatment: fades in over the band on click */
 .figs::before {
   content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0;
@@ -1188,8 +1181,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   transition: opacity var(--dur-base) var(--ease);
 }
 .figs[aria-pressed="true"]::before { opacity: 1; }
-.figs[aria-pressed="true"] { color: var(--on-color); border-color: transparent; }
-.figs[aria-pressed="true"] .figs__grid, .figs[aria-pressed="true"] .figs__grid::before { border-color: color-mix(in srgb, var(--on-color) 14%, transparent); }
+.figs[aria-pressed="true"] { color: var(--on-color); }
 .figs[aria-pressed="true"] .figs__text { color: color-mix(in srgb, var(--on-color) 72%, transparent); }
 .figs:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
 
@@ -1213,3 +1205,6 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .figs { height: auto; padding-block: 56px; }
   .figs__row { position: static; grid-template-columns: 1fr; row-gap: 40px; }
 }
+
+/* Layout 2 section kickers: small caps above each section's lede */
+.case--alt .alt-kicker { margin: 0 0 18px; }
