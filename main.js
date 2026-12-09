@@ -38,8 +38,8 @@
           days: [
             { label: 'Day 1', name: 'Discovery', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
             { label: 'Day 2', name: 'Strategy', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
-            { label: 'Day 3', name: 'Concept', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
-            { label: 'Days 4–5', name: 'Refinement', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
+            { label: 'Day 3', name: 'Ideation', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+            { label: 'Days 4,5', name: 'Refinement', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
           ],
         },
         method: {
@@ -49,7 +49,7 @@
             { day: 'Day 1', title: 'Setting the stage', text: 'On the first day of our workshop, we kicked off a focused mobile sprint to lay a strong foundation for the Outreach mobile app.', image: { src: 'images/cs-mobile-day1.webp', w: 462, h: 280, alt: 'Workshop board of user needs, customer requests and sticky notes.' } },
             { day: 'Day 2', title: 'Shape the vision', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', image: { src: 'images/cs-mobile-day2.webp', w: 462, h: 280, alt: 'Information architecture map of the app’s main tab navigation.' } },
             { day: 'Day 3', title: 'Brainstorming', text: 'Leveraging customer interviews and prior exercises, we identified and developed core workflows to support on-the-go sales professionals.', image: { src: 'images/cs-mobile-day3.webp', w: 462, h: 280, alt: 'Diverging ideation sketches and voting on the best concepts.' } },
-            { day: 'Days 4–5', title: 'Converge on solutions', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity. After aligning with product principles and user needs, we focused on these key workflows.', image: { src: 'images/cs-mobile-day45.webp', w: 462, h: 280, alt: 'Annotated wireframes comparing two home screen options.' } },
+            { day: 'Days 4,5', title: 'Converge on solutions', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity. After aligning with product principles and user needs, we focused on these key workflows.', image: { src: 'images/cs-mobile-day45.webp', w: 462, h: 280, alt: 'Annotated wireframes comparing two home screen options.' } },
           ],
         },
         result: {
@@ -90,7 +90,7 @@
               { label: 'Day 1', name: 'Discovery', color: 'var(--day-1)', outcome: 'Research, competitors and our design principles', text: 'On the first day of our workshop, we synthesized research and competitive analysis to find customer challenges and opportunities, then defined success criteria and an initial set of design principles.', items: ['Reviewed research to identify customer challenges', 'Analyzed competitors to uncover opportunities', 'Defined criteria for success and failure', 'Created an initial set of design principles'] },
               { label: 'Day 2', name: 'Strategy', color: 'var(--day-3)', outcome: 'MVP scope, key workflows and the app sitemap', text: 'Refined our design principles, outlined 12–18 month timelines, and developed an initial information architecture.', items: ['Bubble mapping', 'Defined MVP scope', 'App sitemap (IA and navigation)'] },
               { label: 'Day 3', name: 'Concept development', color: 'var(--day-4)', outcome: 'Core workflows mapped, ideas converged', text: 'Leveraging customer interviews and prior exercises, we identified and developed core workflows to support on-the-go sales professionals.', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
-              { label: 'Days 4–5', name: 'Refinement', color: 'var(--day-5)', outcome: 'Key screen wireframes and the V1 prototype', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity, then focused on the key workflows that fit our principles and user needs.', items: ['Key screen wireframes', 'V1 prototyping'] },
+              { label: 'Days 4,5', name: 'Refinement', color: 'var(--day-5)', outcome: 'Key screen wireframes and the V1 prototype', text: 'We explored diverse ideas for core workflows, prioritizing solutions that balance functionality and simplicity, then focused on the key workflows that fit our principles and user needs.', items: ['Key screen wireframes', 'V1 prototyping'] },
             ],
           },
           result: {
@@ -286,6 +286,24 @@
       </div>`;
   };
 
+  // Sprint timeline: day pills on a throughline. On phones the row scrolls sideways and the
+  // arrows step one day at a time.
+  const sprintHTML = (days, cls = '') => `
+    <div class="sprint-wrap${cls} reveal" data-sprint>
+      <ol class="sprint" aria-label="Sprint timeline">
+        ${days.map((d, i) => `
+          <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
+            <span class="sprint-day__label">${d.label}</span>
+            <span class="sprint-day__pill">${d.name}</span>
+            <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
+          </li>`).join('')}
+      </ol>
+      <div class="sprint-nav">
+        <button class="btn story-carousel__btn" type="button" data-sprint-dir="-1" aria-label="Previous day">${icon('prev')}</button>
+        <button class="btn story-carousel__btn" type="button" data-sprint-dir="1" aria-label="Next day">${icon('next')}</button>
+      </div>
+    </div>`;
+
   // Long-form case study: full-colour intro, then sections that fade in as they're reached
   function storyHTML(p, next) {
     const s = p.story;
@@ -307,14 +325,7 @@
       <section class="story-section story-center">
         <h3 class="story-h reveal">${s.sprint.title} ${FLAG_CZ}</h3>
         <p class="story-sub reveal">${s.sprint.text}</p>
-        <ol class="sprint reveal" aria-label="Sprint timeline">
-          ${s.sprint.days.map((d, i) => `
-            <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
-              <span class="sprint-day__label">${d.label}</span>
-              <span class="sprint-day__pill">${d.name}</span>
-              <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
-            </li>`).join('')}
-        </ol>
+        ${sprintHTML(s.sprint.days)}
       </section>
 
       <section class="story-section story-center">
@@ -374,14 +385,7 @@
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
-          <ol class="sprint alt-wide reveal" aria-label="Sprint timeline">
-            ${s.sprint.days.map((d, i) => `
-              <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
-                <span class="sprint-day__label">${d.label}</span>
-                <span class="sprint-day__pill">${d.name}</span>
-                <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
-              </li>`).join('')}
-          </ol>
+          ${sprintHTML(s.sprint.days, ' alt-wide')}
           <p class="alt-cards__label alt-wide reveal">Design principles</p>
           <ul class="alt-cards alt-wide reveal" data-glow>
             ${a.process.principles.map((pr, i) => `
@@ -869,6 +873,7 @@
       setupCarousel(body);
       setupGlow(body);
       setupSprintLine(body);
+      setupSprintNav(body);
       $('[data-next-case]', body).addEventListener('click', () => {
         renderCase((caseIndex + 1) % PROJECTS.length);
         dialog.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -909,6 +914,26 @@
         });
       }, { root: dialog, threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
       els.forEach((el) => revealObserver.observe(el));
+    }
+
+    // Timeline arrows (phones): scroll one day at a time; each arrow turns off at its end
+    function setupSprintNav(scope) {
+      const wrap = $('[data-sprint]', scope);
+      if (!wrap) return;
+      const row = $('.sprint', wrap);
+      const [prev, next] = $$('[data-sprint-dir]', wrap);
+      const sync = () => {
+        prev.disabled = row.scrollLeft <= 2;
+        next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 2;
+      };
+      $$('[data-sprint-dir]', wrap).forEach((b) => b.addEventListener('click', () => {
+        const day = $('.sprint-day', row);
+        const step = day.getBoundingClientRect().width + parseFloat(getComputedStyle(row).columnGap || 12);
+        row.scrollBy({ left: Number(b.dataset.sprintDir) * step, behavior: reduced() ? 'auto' : 'smooth' });
+      }));
+      row.addEventListener('scroll', sync, { passive: true });
+      addEventListener('resize', sync, { passive: true });
+      requestAnimationFrame(sync);
     }
 
     // Timeline line: colour follows the pointer along the full-width grey rule
