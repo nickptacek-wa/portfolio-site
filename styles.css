@@ -700,10 +700,11 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .sprint-day { display: grid; align-content: start; gap: 14px; transition: opacity var(--dur-fast) var(--ease); }
 .sprint-day { --inset: 19px; }
-.sprint-day__label { padding-left: var(--inset); font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
+.sprint-day__label { flex: none; font-size: var(--text-xs); font-weight: 500; color: var(--muted); }
 .sprint-day__pill {
   position: relative; isolation: isolate;
-  display: block; padding: 15px 18px; line-height: 18px; border-radius: var(--radius-md);
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+  padding: 15px 18px; line-height: 18px; border-radius: var(--radius-md);
   font: 500 var(--text-md)/1.2 var(--sans); color: var(--fg);
   border: 1px solid transparent;
   background:
@@ -1098,10 +1099,9 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .sprint::-webkit-scrollbar { display: none; }
   .sprint::before, .sprint::after { display: none; }
   .sprint-day { position: relative; isolation: isolate; scroll-snap-align: start; }
-  .sprint-day__label { line-height: 18px; }
   .sprint-day::before {
-    /* Pill centre: label 18px + 14px gap + half of the 50px pill */
-    content: ""; position: absolute; z-index: -1; top: 57px; height: 1px;
+    /* Pill centre: half of the 50px pill */
+    content: ""; position: absolute; z-index: -1; top: 25px; height: 1px;
     left: -12px; right: 0; background: color-mix(in srgb, var(--fg) 20%, transparent);
   }
   .sprint-day:first-child::before { left: calc(-1 * var(--m)); }
@@ -1159,5 +1159,5 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   }
 }
 
-/* Layout 2: the sprint timeline sits under the Process heading, in the text column */
+/* Layout 2: the sprint timeline sits under the Process heading, at the wider image width */
 .case--alt .sprint-wrap .sprint { margin-top: 56px; }

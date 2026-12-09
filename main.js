@@ -293,8 +293,7 @@
       <ol class="sprint" aria-label="Sprint timeline">
         ${days.map((d, i) => `
           <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
-            <span class="sprint-day__label">${d.label}</span>
-            <span class="sprint-day__pill">${d.name}</span>
+            <span class="sprint-day__pill"><span class="sprint-day__name">${d.name}</span><span class="sprint-day__label">${d.label}</span></span>
             <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
           </li>`).join('')}
       </ol>
@@ -385,16 +384,7 @@
         <section class="alt-sec" aria-label="Process">
           <p class="alt-lede reveal">${a.process.lede}</p>
           <p class="alt-text reveal">${a.process.text}</p>
-          ${sprintHTML(s.sprint.days)}
-          <p class="alt-cards__label alt-wide reveal">Design principles</p>
-          <ul class="alt-cards alt-wide reveal" data-glow>
-            ${a.process.principles.map((pr, i) => `
-              <li>
-                <span class="alt-cards__num">0${i + 1}</span>
-                <h4>${pr.title}</h4>
-                <p>${pr.text}</p>
-              </li>`).join('')}
-          </ul>
+          ${sprintHTML(s.sprint.days, ' alt-wide')}
         </section>
 
         <hr class="alt-rule">
@@ -812,7 +802,7 @@
             <span class="card__media">${media(p, { decorative: true })}</span>
             <span class="card__title">${p.cardTitle || p.title}</span>
             <span class="card__roles">${p.roles.join(', ')}</span>
-            <span class="btn card__cta" aria-hidden="true">View case study ${ARROW}</span>
+            <span class="btn card__cta" aria-hidden="true">View ${ARROW}</span>
           </button>
         </li>`);
     });
