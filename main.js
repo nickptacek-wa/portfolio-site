@@ -36,10 +36,10 @@
           title: 'Opportunity in action',
           text: 'In a weeklong design sprint in Prague, I partnered with Outreach’s design team to define the vision for their first mobile app.',
           days: [
-            { label: 'Day 1', name: 'Discovery', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
-            { label: 'Day 2', name: 'Strategy', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
-            { label: 'Day 3', name: 'Ideation', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
-            { label: 'Days 4,5', name: 'Refinement', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
+            { label: 'Day 1', name: 'Discovery', desc: 'Grounded the team in research and the competitive landscape: why mobile, and for whom.', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
+            { label: 'Day 2', name: 'Strategy', desc: 'Mapped what reps need most on the go, then narrowed it to an MVP and app structure.', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
+            { label: 'Day 3', name: 'Ideation', desc: 'Explored many ways through the core workflows, then converged on the strongest.', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+            { label: 'Days 4,5', name: 'Refinement', desc: 'Turned the chosen concepts into key screens and a first clickable prototype.', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
           ],
         },
         method: {
@@ -335,6 +335,7 @@
         ${days.map((d, i) => `
           <li class="sprint-day" style="--c1: ${d.c1}; --c2: ${d.c2}; --d: ${i};">
             <span class="sprint-day__pill"><span class="sprint-day__name">${d.name}</span><span class="sprint-day__label">${d.label}</span></span>
+            ${d.desc ? `<div class="sprint-day__desc"><p>${d.desc}</p></div>` : ''}
             <ul class="sprint-day__items">${d.items.map((t) => `<li>${t}</li>`).join('')}</ul>
           </li>`).join('')}
       </ol>
