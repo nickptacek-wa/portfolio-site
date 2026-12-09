@@ -306,7 +306,7 @@
   // Goals and figures as one lock-up: each goal on the left, its number in an overlapping
   // circle on the right (user goal ↔ 17%, business goal ↔ 94). Numbers roll up like the band.
   const goalStatsHTML = (goals, stats) => `
-    <div class="gstats">
+    <div class="gstats alt-wide">
       <div class="gstats__goals">
         ${goals.map((g) => `
           <div class="gstats__goal reveal">
