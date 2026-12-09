@@ -1166,15 +1166,15 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .figs {
   position: relative; isolation: isolate; display: block; overflow: hidden;
   width: 100vw; margin: 72px 0 0 calc(50% - 50vw); padding: 0;
-  height: clamp(280px, 26vw, 380px);
-  border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  height: clamp(240px, 21vw, 300px);
+  border: 0; border-block: 1px solid color-mix(in srgb, var(--fg) 7%, transparent);
   background: transparent; color: var(--fg); font: inherit; text-align: center; cursor: pointer;
 }
 .figs + .alt-sec { margin-top: 72px; }
 /* Grid lines at the image column (880) and the content width (1229) */
 .figs__grid, .figs__grid::before {
   position: absolute; inset: 0 auto; left: 50%; translate: -50% 0; z-index: -1; pointer-events: none;
-  border-inline: 1px solid var(--line);
+  border-inline: 1px solid color-mix(in srgb, var(--fg) 6%, transparent);
 }
 .figs__grid { width: min(880px, 100% - 2 * var(--m)); }
 .figs__grid::before { content: ""; width: min(1229px, 100vw - 2 * var(--m)); left: 50%; }
@@ -1194,12 +1194,12 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .figs:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
 
 .figs__row {
-  position: absolute; inset: 0; margin: auto; width: min(880px, 100% - 2 * var(--m));
+  position: absolute; inset: 0; margin: auto; width: min(720px, 100% - 2 * var(--m));
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center;
 }
-.figs__item { display: grid; justify-items: center; gap: 14px; padding-inline: 16px; }
+.figs__item { display: grid; justify-items: center; gap: 12px; padding-inline: 16px; }
 .figs__num {
-  display: inline-flex; font: 300 clamp(3.5rem, 2.6rem + 3.8vw, 6rem)/1 var(--display);
+  display: inline-flex; font: 300 clamp(3rem, 2.4rem + 2.6vw, 4.75rem)/1 var(--display);
   letter-spacing: -0.02em;
 }
 /* One rolling digit: a 1em window onto a column of blank + 0-9 */
@@ -1207,7 +1207,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .figs__col { grid-template-columns: minmax(0, 1fr); justify-items: center; }
 .figs__col { display: grid; transition: transform 0.45s var(--ease); }
 .figs__col > span { height: 1em; }
-.figs__text { max-width: 22ch; font-size: var(--text-md); line-height: 1.45; color: var(--muted); text-wrap: balance; transition: color var(--dur-base) var(--ease); }
+.figs__text { max-width: 24ch; font-size: var(--text-md); line-height: 1.45; color: var(--muted); text-wrap: balance; transition: color var(--dur-base) var(--ease); }
 @media (prefers-reduced-motion: reduce) { .figs__col, .figs__digit { transition: none; } }
 @media (max-width: 600px) {
   .figs { height: auto; padding-block: 56px; }
