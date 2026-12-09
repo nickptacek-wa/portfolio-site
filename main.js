@@ -65,7 +65,7 @@
         alt: {
           lede: 'Crafting a simple, intuitive, and workflow-based app <b>that improves seller efficiency on the go.</b>',
           roles: [['compass', 'Design strategy'], ['pen', 'Interaction design'], ['lightbulb', 'Creative direction']],
-          facts: [['calendar', 'Spring 2025'], ['clock', '1 Week']],
+          facts: [['calendar', '2025'], ['clock', '1 Week']],
           background: {
             lede: 'Sales professionals are constantly on the move, but until recently, <b>Outreach didn’t have a mobile app to support them.</b>',
             text: 'While mobile apps are common across the industry, the lack of one had become both a competitive gap and a pain point. The Outreach mobile app bridges this gap, delivering key capabilities directly to salespeople, wherever they are.',
@@ -124,13 +124,13 @@
       grade: { deep: '#0b0f19', mid: '#28344d', light: '#b4c3e0', lx: 0.2, ly: 0.15, s1: '#1d2638', s2: '#111726', ui: '#dfe6f5', accent: '#9fb7e8', edge: '#c9d6f0', card: '#eef2fb', ink: '#1a2236' },
     },
     {
-      title: 'Meeting summaries that fit how you work',
+      title: 'AI summaries that fit how you work',
       image: 'images/summaries-hero.webp',
-      alt: 'A meeting summary view with a menu for choosing the summary template.',
+      alt: 'An AI summary view with a menu for choosing the summary template.',
       kind: 'AI feature',
       platform: 'Web',
       roles: ROLES,
-      lede: 'Summaries that capture what was decided in a meeting and what happens next, ready the moment the call ends.',
+      lede: 'AI summaries that capture what was decided in a meeting and what happens next, ready the moment the call ends.',
       challenge: 'After calls, people rewatched recordings or relied on memory to write follow-ups, and important details slipped through.',
       approach: 'We designed summaries around decisions and next steps rather than transcripts, with clear signals for what the AI generated and easy ways to correct it.',
       // Layout 2 showcase. Square brackets are details still to fill in.
