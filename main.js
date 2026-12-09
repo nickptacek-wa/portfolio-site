@@ -36,9 +36,9 @@
           title: 'Opportunity in action',
           text: 'In a weeklong design sprint in Prague, I partnered with Outreach’s design team to define the vision for their first mobile app.',
           days: [
-            { label: 'Day 1', name: 'What and why', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
-            { label: 'Day 2', name: 'Flow', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
-            { label: 'Day 3', name: 'Concepts', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
+            { label: 'Day 1', name: 'Discovery', c1: 'var(--day-1)', c2: 'var(--day-2)', items: ['The why and context', 'Competitive review', 'Opportunities', 'Define product principles', 'Key user journeys'] },
+            { label: 'Day 2', name: 'Strategy', c1: 'var(--day-2)', c2: 'var(--day-3)', items: ['Bubble mapping', 'Define MVP scope', 'App sitemap (IA and navigation)'] },
+            { label: 'Day 3', name: 'Concept', c1: 'var(--day-3)', c2: 'var(--day-4)', items: ['Workflow mapping', 'Divergent ideation', 'Convergence on best concepts'] },
             { label: 'Days 4–5', name: 'Refinement', c1: 'var(--day-4)', c2: 'var(--day-5)', items: ['Key screen wireframes', 'V1 prototyping'] },
           ],
         },
