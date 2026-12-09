@@ -286,11 +286,11 @@
       </div>`;
   };
 
-  // Key figures: a full-width band. Numbers roll up from 1 when the band
-  // comes into view; clicking it switches to a gradient treatment and rolls them again.
+  // Key figures: a full-width band on a soft purple glow. Numbers roll up from 1 when the
+  // band comes into view.
   // Each digit is a column of blank + 0-9 that slides to the right place.
   const figuresHTML = (stats) => `
-    <button type="button" class="figs reveal" data-figs aria-pressed="false" aria-label="Key figures: ${stats.map((st) => `${st.value} ${st.text}`).join('; ')}. Switch style">
+    <div class="figs reveal" data-figs role="group" aria-label="Key figures: ${stats.map((st) => `${st.value} ${st.text}`).join('; ')}">
       <span class="figs__row" aria-hidden="true">
         ${stats.map((st) => {
           const [, pre, num, post] = st.value.match(/^(\D*)(\d+)(.*)$/);
@@ -301,7 +301,7 @@
           </span>`;
         }).join('')}
       </span>
-    </button>`;
+    </div>`;
 
   // Sprint timeline: day pills on a throughline. On phones the row scrolls sideways and the
   // arrows step one day at a time.
@@ -974,11 +974,6 @@
       nums.forEach((el) => show(el, reduced() ? Number(el.dataset.to) : 1));
       const io = new IntersectionObserver(([en]) => { if (en.isIntersecting) { roll(); io.disconnect(); } }, { root: dialog, threshold: 0.5 });
       io.observe(band);
-      band.addEventListener('click', () => {
-        const on = band.getAttribute('aria-pressed') !== 'true';
-        band.setAttribute('aria-pressed', String(on));
-        roll();
-      });
     }
 
     // Timeline arrows (phones): scroll one day at a time; each arrow turns off at its end

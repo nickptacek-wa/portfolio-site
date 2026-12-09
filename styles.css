@@ -1168,22 +1168,20 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   width: 100vw; margin: 72px 0 0 calc(50% - 50vw); padding: 0;
   height: clamp(240px, 21vw, 300px);
   border: 0;
-  background: transparent; color: var(--fg); font: inherit; text-align: center; cursor: pointer;
+  color: var(--fg); text-align: center;
 }
 .figs + .alt-sec { margin-top: 72px; }
-/* Gradient treatment: fades in over the band on click */
+/* A soft purple glow behind the figures, faded out at the top and bottom so it melts into the page */
 .figs::before {
-  content: ""; position: absolute; inset: 0; z-index: -2; opacity: 0;
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(60% 120% at 30% 110%, color-mix(in srgb, var(--outreach-glow) 55%, transparent), transparent 70%),
-    radial-gradient(50% 100% at 80% -10%, color-mix(in srgb, var(--outreach-b) 60%, transparent), transparent 70%),
-    linear-gradient(120deg, #1a0f3a, var(--outreach-a) 55%, #5a2f86);
-  transition: opacity var(--dur-base) var(--ease);
+    radial-gradient(45% 90% at 32% 70%, color-mix(in srgb, var(--outreach-glow) 16%, transparent), transparent 70%),
+    radial-gradient(40% 80% at 70% 30%, color-mix(in srgb, var(--outreach-b) 12%, transparent), transparent 70%),
+    linear-gradient(120deg, transparent, color-mix(in srgb, var(--outreach-a) 10%, transparent) 50%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
 }
-.figs[aria-pressed="true"]::before { opacity: 1; }
-.figs[aria-pressed="true"] { color: var(--on-color); }
-.figs[aria-pressed="true"] .figs__text { color: color-mix(in srgb, var(--on-color) 72%, transparent); }
-.figs:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+:root[data-theme="light"] .figs::before { opacity: 0.7; }
 
 .figs__row {
   position: absolute; inset: 0; margin: auto; width: min(720px, 100% - 2 * var(--m));
