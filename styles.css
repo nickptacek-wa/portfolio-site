@@ -750,16 +750,26 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .sprint-day__label, .sprint-day__items { transition: opacity var(--dur-fast) var(--ease); }
 
-/* Day description: folds open above the bullets on hover (or keyboard focus); always shown
-   where there's no hover, like phones. The negative margin hides the grid gap while closed. */
-.sprint-day__desc {
-  display: grid; grid-template-rows: 0fr; margin-bottom: -14px; padding-left: var(--inset);
-  opacity: 0; transition: grid-template-rows 0.35s var(--ease), opacity 0.25s var(--ease);
+/* Day description: space is always kept for it (three lines), so nothing below moves.
+   On hover or keyboard focus it eases in: fade, a short rise and a soft blur clearing.
+   Where there's no hover, like phones, it's simply shown. */
+.sprint-day__desc { padding-left: var(--inset); }
+.sprint-day__desc > p {
+  margin: 0; min-height: 4.5em; font-size: var(--text-sm); line-height: 1.5; color: var(--fg); text-wrap: pretty;
+  opacity: 0; transform: translateY(6px); filter: blur(4px);
+  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease), filter 0.6s var(--ease);
 }
-.sprint-day__desc > p { min-height: 0; overflow: hidden; margin: 0; padding-bottom: 14px; font-size: var(--text-sm); line-height: 1.5; color: var(--fg); text-wrap: pretty; }
-.sprint-day:is(:hover, :focus-within) .sprint-day__desc { grid-template-rows: 1fr; opacity: 1; }
-@media (hover: none), (max-width: 820px) { .sprint-day__desc { grid-template-rows: 1fr; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .sprint-day__desc { transition: none; } }
+.sprint-day:is(:hover, :focus-within) .sprint-day__desc > p { opacity: 1; transform: none; filter: none; transition-delay: 60ms; }
+.sprint-day__items li { transition: color 0.5s var(--ease); }
+@media (hover: none), (max-width: 820px) {
+  .sprint-day__desc > p { min-height: 0; opacity: 1; transform: none; filter: none; }
+}
+@media (prefers-reduced-motion: reduce) { .sprint-day__desc > p { transition: opacity 0.2s; transform: none; filter: none; } }
+
+/* Images come into focus as they scroll in (not the hero, which is there from the start) */
+.case .reveal:not(.alt-hero) img { filter: blur(18px); transition: filter 1.2s var(--ease), transform var(--dur-slow) var(--ease); }
+.case .reveal.is-in:not(.alt-hero) img { filter: none; }
+@media (prefers-reduced-motion: reduce) { .case .reveal:not(.alt-hero) img { filter: none; transition: none; } }
 
 .story-steps {
   width: 100%; max-width: 920px; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; list-style: none;
@@ -1236,3 +1246,4 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .case__next span i { font-style: normal; display: inline-block; transition: transform var(--dur-base) var(--ease); }
 .case__next:hover span i { transform: translateX(0.15em); }
 .case__next span i svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }
+.alt-shot { overflow: hidden; border-radius: var(--radius-md); }

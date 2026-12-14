@@ -362,7 +362,7 @@
       ${resultHTML(s)}
 
       <div class="story-end grid">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
+        <button class="case__next" type="button" data-next-case><small>Next project</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
@@ -416,7 +416,7 @@
       ${resultHTML(s, true)}
 
       <div class="alt alt--end">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
+        <button class="case__next" type="button" data-next-case><small>Next project</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
@@ -501,7 +501,7 @@
       </div>
 
       <div class="alt alt--end">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
+        <button class="case__next" type="button" data-next-case><small>Next project</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
