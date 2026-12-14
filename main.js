@@ -411,6 +411,10 @@
         </section>
 
         <hr class="alt-rule">
+
+        <figure class="alt-shot alt-wide reveal">
+          ${pic({ src: 'images/mobile-screens-2.webp', alt: 'App screens: home with tasks and meetings, quick links and recent activity, the calendar, and a task list.', w: 2000, h: 1151 })}
+        </figure>
       </div>
 
       ${resultHTML(s, true)}

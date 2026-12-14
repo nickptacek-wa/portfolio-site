@@ -1262,3 +1262,5 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .alt-shot { overflow: hidden; border-radius: var(--radius-md); }
 
 .case--alt .alt-strip { margin-top: var(--space-object); }
+/* An image that closes one block and opens the Result section gets the same object space below it */
+.case--alt .alt:has(> .alt-shot:last-child) + .alt--result > .alt-sec:first-child { margin-top: var(--space-object); }
