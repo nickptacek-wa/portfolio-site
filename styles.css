@@ -1103,8 +1103,9 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
      of the grey line through its box, and the first and last reach the screen edges, so the
      line still runs in from the side. */
   .sprint {
-    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc(100vw - 2 * var(--m));
-    gap: 8px; width: 100vw; margin-left: calc(50% - 50vw);
+    grid-template-columns: none; grid-auto-flow: column; /* The gap between days matches the side margin; 24px of the next day peeks in */
+    grid-auto-columns: calc(100vw - 2 * var(--m) - 24px);
+    gap: var(--m); width: 100vw; margin-left: calc(50% - 50vw);
     padding: 4px var(--m) 8px; overflow-x: auto; scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--m); scrollbar-width: none;
   }
@@ -1116,7 +1117,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
   .sprint-day::before {
     /* Pill centre: half of the 50px pill */
     content: ""; position: absolute; z-index: -1; top: 25px; height: 1px;
-    left: -8px; right: 0; background: color-mix(in srgb, var(--fg) 20%, transparent);
+    left: calc(-1 * var(--m)); right: 0; background: color-mix(in srgb, var(--fg) 20%, transparent);
   }
   .sprint-day:first-child::before { left: calc(-1 * var(--m)); }
   .sprint-day:last-child::before { right: calc(-1 * var(--m)); }
