@@ -1018,6 +1018,21 @@
         const k = Math.max(0, Math.min(st.length - 1, here + Number(b.dataset.sprintDir)));
         glide(st[k]);
       }));
+      // Hold the row at its tallest height with a day's description open, so hovering never moves
+      // the content below (measured with every description open, transitions off)
+      const hold = () => {
+        row.style.removeProperty('--sprint-h');
+        if (matchMedia('(max-width: 820px), (hover: none)').matches) return;
+        row.classList.add('is-measuring');
+        const h = row.getBoundingClientRect().height;
+        row.classList.remove('is-measuring');
+        if (h > 0) row.style.setProperty('--sprint-h', `${Math.ceil(h)}px`);
+      };
+      // (measuring while the overlay is still closed gives 0, so check again on the way in)
+      row.addEventListener('pointerenter', () => { if (!row.style.getPropertyValue('--sprint-h')) hold(); });
+      requestAnimationFrame(hold);
+      addEventListener('resize', hold, { passive: true });
+      if (document.fonts) document.fonts.ready.then(hold);
       row.addEventListener('scroll', sync, { passive: true });
       addEventListener('resize', sync, { passive: true });
       requestAnimationFrame(sync);

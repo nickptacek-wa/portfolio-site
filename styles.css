@@ -101,6 +101,9 @@
   --dur-slow: 1.2s;   /* images, page-level fades */
 
   --m: clamp(24px, 2vw, 28px);
+  /* Layout 2 rhythm: between sections, and between a section's text and its image/cards/timeline */
+  --space-section: clamp(96px, 12vw, 144px);
+  --space-object: clamp(48px, 5.5vw, 72px);
   /* Up to 1280px wide, content shares the header's side margin (--m), so text and images
      line up with the name and nav. Above that the column stops at 1229px (the width between
      the header's edges at 1280) and the side margins grow. */
@@ -750,21 +753,29 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .sprint-day__label, .sprint-day__items { transition: opacity var(--dur-fast) var(--ease); }
 
-/* Day description: space is always kept for it (three lines), so nothing below moves.
-   On hover or keyboard focus it eases in: fade, a short rise and a soft blur clearing.
-   Where there's no hover, like phones, it's simply shown. */
-.sprint-day__desc { padding-left: var(--inset); }
-.sprint-day__desc > p {
-  margin: 0; min-height: 4.5em; font-size: var(--text-sm); line-height: 1.5; color: var(--fg); text-wrap: pretty;
-  opacity: 0; transform: translateY(6px); filter: blur(4px);
-  transition: opacity 0.5s var(--ease), transform 0.7s var(--ease), filter 0.6s var(--ease);
+/* Day description: on hover or keyboard focus it folds open above the bullets, easing in with
+   a fade, a short rise and a soft blur clearing. main.js holds the row at its tallest open
+   height (--sprint-h), so the content below never moves. Shown as-is where there's no hover. */
+.sprint-day__desc {
+  display: grid; grid-template-rows: 0fr; margin-bottom: -14px; padding-left: var(--inset);
+  transition: grid-template-rows 0.6s var(--ease), margin-bottom 0.6s var(--ease);
 }
-.sprint-day:is(:hover, :focus-within) .sprint-day__desc > p { opacity: 1; transform: none; filter: none; transition-delay: 60ms; }
+.sprint-day__desc > p {
+  min-height: 0; overflow: hidden; margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--fg); text-wrap: pretty;
+  opacity: 0; transform: translateY(6px); filter: blur(4px);
+  transition: opacity 0.45s var(--ease), transform 0.7s var(--ease), filter 0.6s var(--ease);
+}
+.sprint-day:is(:hover, :focus-within) .sprint-day__desc, .sprint.is-measuring .sprint-day__desc { grid-template-rows: 1fr; margin-bottom: 0; }
+.sprint-day:is(:hover, :focus-within) .sprint-day__desc > p { opacity: 1; transform: none; filter: none; transition-delay: 120ms; }
+.sprint.is-measuring .sprint-day__desc { transition: none; }
+.sprint { min-height: var(--sprint-h, auto); align-items: start; }
 .sprint-day__items li { transition: color 0.5s var(--ease); }
 @media (hover: none), (max-width: 820px) {
-  .sprint-day__desc > p { min-height: 0; opacity: 1; transform: none; filter: none; }
+  .sprint-day__desc { grid-template-rows: 1fr; margin-bottom: 0; }
+  .sprint-day__desc > p { opacity: 1; transform: none; filter: none; }
+  .sprint { min-height: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .sprint-day__desc > p { transition: opacity 0.2s; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .sprint-day__desc, .sprint-day__desc > p { transition: opacity 0.2s; transform: none; filter: none; } }
 
 /* Images come into focus as they scroll in (not the hero, which is there from the start) */
 .case .reveal:not(.alt-hero) img { filter: blur(18px); transition: filter 1.2s var(--ease), transform var(--dur-slow) var(--ease); }
@@ -949,8 +960,8 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-meta ul + ul { padding-left: 28px; }
 .case--alt .alt-meta li { gap: 12px; }
 .case--alt .alt-meta svg { width: 18px; height: 18px; }
-.case--alt .alt--intro .alt-hero { margin-top: 72px; }
-.case--alt .alt-sec { margin-top: clamp(96px, 12vw, 144px); }
+.case--alt .alt--intro .alt-hero { margin-top: var(--space-object); }
+.case--alt .alt-sec { margin-top: var(--space-section); }
 .case--alt .alt-lede {
   margin-top: 0;
   font: 400 var(--text-h3)/1.1 var(--display); letter-spacing: var(--track-h3);
@@ -959,9 +970,9 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-lede b, .case--alt .alt-lede--bright { color: var(--fg); }
 .case--alt .alt-text { margin-top: 32px; font-size: var(--text-lg); line-height: 1.55; color: color-mix(in srgb, var(--fg) 70%, transparent); }
 .case--alt .alt-rule { display: none; }
-.case--alt .case__next { border-top: 0; padding-top: 0; margin-top: clamp(96px, 12vw, 144px); }
+.case--alt .case__next { border-top: 0; padding-top: 0; margin-top: var(--space-section); }
 
-.case--alt .alt-goals { margin-top: 56px; gap: clamp(16px, 3vw, 44px); }
+.case--alt .alt-goals { margin-top: var(--space-object); gap: clamp(16px, 3vw, 44px); }
 .case--alt .alt-goal { display: grid; gap: 12px; padding: 32px; }
 .case--alt .alt-goal .alt-label { font-size: 0.625rem; line-height: 18px; }
 .case--alt .alt-goal h4 { margin: 0; font: 400 var(--text-lg)/1.55 var(--sans); letter-spacing: 0; color: var(--fg); }
@@ -1025,7 +1036,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-intro .alt-sub + .alt-meta { margin-top: 32px; }
 /* Result outcomes: the same cards, two across */
 .alt-cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.case--alt .alt--result .alt-cards { margin-top: 40px; }
+.case--alt .alt--result .alt-cards { margin-top: var(--space-object); }
 .case--alt .alt-cards:not(:has(.alt-cards__num)) h4 { margin-top: 0; }
 /* Details still to fill in, shown as [brackets] with a dashed underline */
 .is-todo { color: var(--muted); text-decoration: underline dashed color-mix(in srgb, var(--fg) 35%, transparent); text-underline-offset: 3px; }
@@ -1046,7 +1057,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case--alt .alt-figs dt { line-height: 1.55; }
 
 /* Result carousel: middle slide 880 wide, its neighbours smaller at the sides, no dimming */
-.case--alt .story-carousel.alt-carousel { margin-top: 72px; }
+.case--alt .story-carousel.alt-carousel { margin-top: var(--space-object); }
 .case--alt .alt-carousel .story-carousel__track { gap: 0; }
 .case--alt .alt-carousel .story-slide { opacity: 1; transform: scale(0.89); }
 .case--alt .alt-carousel .story-slide.is-active { transform: none; }
@@ -1192,7 +1203,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 }
 
 /* Layout 2: the sprint timeline sits under the Process heading, at the wider image width */
-.case--alt .sprint-wrap .sprint { margin-top: 56px; }
+.case--alt .sprint-wrap .sprint { margin-top: var(--space-object); }
 
 /* ---------- Key figures band (Layout 2): two big numbers, full width ---------- */
 .figs {
@@ -1242,8 +1253,12 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 /* Layout 2 key screens image: on the image column, like the hero */
 .alt-shot { margin-top: clamp(72px, 9vw, 112px); margin-bottom: 0; }
 .alt-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
-.case--alt .alt-shot + .alt-sec { margin-top: clamp(96px, 12vw, 144px); }
+/* The screens image opens the Process section: a section's space above it, an object's space below */
+.case--alt .alt-shot { margin-top: var(--space-section); }
+.case--alt .alt-shot + .alt-sec { margin-top: var(--space-object); }
 .case__next span i { font-style: normal; display: inline-block; transition: transform var(--dur-base) var(--ease); }
 .case__next:hover span i { transform: translateX(0.15em); }
 .case__next span i svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }
 .alt-shot { overflow: hidden; border-radius: var(--radius-md); }
+
+.case--alt .alt-strip { margin-top: var(--space-object); }
