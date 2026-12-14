@@ -1025,12 +1025,19 @@
       // Hold the row at its tallest height with a day's description open, so hovering never moves
       // the content below (measured with every description open, transitions off)
       const hold = () => {
-        row.style.removeProperty('--sprint-h');
+        row.style.removeProperty('--sprint-h'); row.style.removeProperty('--sprint-over');
         if (matchMedia('(max-width: 820px), (hover: none)').matches) return;
+        // Transitions off while measuring both states, so a fold still easing shut can't skew them
+        row.classList.add('is-still');
+        const rest = row.getBoundingClientRect().height;
         row.classList.add('is-measuring');
         const h = row.getBoundingClientRect().height;
         row.classList.remove('is-measuring');
-        if (h > 0) row.style.setProperty('--sprint-h', `${Math.ceil(h)}px`);
+        row.getBoundingClientRect();
+        requestAnimationFrame(() => row.classList.remove('is-still'));
+        // The extra room hangs into the space below (negative margin), so spacing is measured
+        // from the bullets at rest, as in Figma
+        if (h > 0) { row.style.setProperty('--sprint-h', `${Math.ceil(h)}px`); row.style.setProperty('--sprint-over', `${Math.ceil(h - rest)}px`); }
       };
       // (measuring while the overlay is still closed gives 0, so check again on the way in)
       row.addEventListener('pointerenter', () => { if (!row.style.getPropertyValue('--sprint-h')) hold(); });

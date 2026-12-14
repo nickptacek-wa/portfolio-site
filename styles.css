@@ -102,8 +102,8 @@
 
   --m: clamp(24px, 2vw, 28px);
   /* Layout 2 rhythm: between sections, and between a section's text and its image/cards/timeline */
-  --space-section: clamp(96px, 12vw, 144px);
-  --space-object: clamp(48px, 5.5vw, 72px);
+  --space-section: clamp(96px, 9.5vw, 136px);   /* 136 at 1440, per the Figma desktop frame */
+  --space-object: clamp(48px, 5.6vw, 80px);     /* 80 at 1440 */
   /* Up to 1280px wide, content shares the header's side margin (--m), so text and images
      line up with the name and nav. Above that the column stops at 1229px (the width between
      the header's edges at 1280) and the side margins grow. */
@@ -767,8 +767,8 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .sprint-day:is(:hover, :focus-within) .sprint-day__desc, .sprint.is-measuring .sprint-day__desc { grid-template-rows: 1fr; margin-bottom: 0; }
 .sprint-day:is(:hover, :focus-within) .sprint-day__desc > p { opacity: 1; transform: none; filter: none; transition-delay: 120ms; }
-.sprint.is-measuring .sprint-day__desc { transition: none; }
-.sprint { min-height: var(--sprint-h, auto); align-items: start; }
+.sprint:is(.is-measuring, .is-still) .sprint-day__desc, .sprint.is-still .sprint-day__desc > p { transition: none; }
+.sprint { min-height: var(--sprint-h, auto); margin-bottom: calc(-1 * var(--sprint-over, 0px)); align-items: start; }
 .sprint-day__items li { transition: color 0.5s var(--ease); }
 @media (hover: none), (max-width: 820px) {
   .sprint-day__desc { grid-template-rows: 1fr; margin-bottom: 0; }
@@ -1264,3 +1264,16 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .case--alt .alt-strip { margin-top: var(--space-object); }
 /* An image that closes one block and opens the Result section gets the same object space below it */
 .case--alt .alt:has(> .alt-shot:last-child) + .alt--result > .alt-sec:first-child { margin-top: var(--space-object); }
+
+/* ---------- Layout 2 spacing and weights from the Figma desktop frame ---------- */
+/* The kicker sits 96px from the top of the page: the 82px bar, then 14px */
+.case--alt .alt--intro { padding-top: 14px; }
+.case--alt .alt-intro .alt-kicker { margin-bottom: 24px; }
+.case--alt .alt-intro .alt-meta { margin-top: 24px; }
+/* The hero sits between the intro and Background with an object's space on both sides */
+.case--alt .alt-hero + .alt-sec { margin-top: var(--space-object); }
+/* Text to goal cards: a little tighter than text to imagery (64 at 1440) */
+.case--alt .alt-goals { margin-top: calc(var(--space-object) * 0.8); }
+.case--alt .alt-lede, .case--alt .alt--result .alt-lede { font-weight: 600; }
+.case--alt .alt-goal h4 { font-weight: 600; }
+@media (min-width: 821px) { .case--alt .sprint { gap: 10px; } }
