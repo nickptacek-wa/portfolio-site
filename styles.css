@@ -516,7 +516,9 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   scrollbar-width: thin;
   scrollbar-color: color-mix(in srgb, var(--fg) 28%, transparent) transparent;
 }
-.case::backdrop { background: rgba(0, 0, 0, 0.6); }
+.case::backdrop { background: var(--bg); }
+.case[open]::backdrop { animation: fade-in var(--dur-base) var(--ease) both; }
+@keyframes fade-in { from { opacity: 0; } }
 .case[open] { animation: case-in var(--dur-base) var(--ease) both; }
 .case.is-closing { animation: case-out var(--dur-fast) var(--ease-in-out) both; }
 @keyframes case-in { from { opacity: 0; transform: translateY(28px); } }
@@ -525,8 +527,14 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 .case__bar {
   position: sticky; top: 0; z-index: 2;
   padding-block: 18px; font-size: var(--text-md); align-items: center;
-  background: linear-gradient(var(--bg) 60%, transparent);
+  background: var(--bg);
 }
+/* The fade starts below the buttons, never through them */
+.case__bar::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 28px; pointer-events: none;
+  background: linear-gradient(var(--bg), transparent);
+}
+.case--story .case__bar::after { display: none; }
 /* Case-study menu: a frosted panel of all case studies with thumbnails */
 .case-menu { grid-column: 1 / 7; justify-self: start; position: relative; }
 .case-menu__btn {
@@ -621,12 +629,11 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
 }
 .case__next small { font-size: var(--text-sm); color: var(--muted); }
 .case__next span {
-  font: 600 var(--text-h1)/1 var(--display);
-  letter-spacing: var(--track-h1);
-  max-width: 20ch; text-wrap: balance;
+  font: 500 var(--text-h3)/1.2 var(--display);
+  letter-spacing: var(--track-h3, -0.01em);
+  max-width: 28ch; text-wrap: balance;
   transition: transform var(--dur-base) var(--ease);
 }
-.case__next:hover span { transform: translateX(0.12em); }
 
 /* ---------- Long-form case study (overlay, projects with a story) ---------- */
 /* Bar floats clear over the colour intro, then frosts once the overlay scrolls */
@@ -1221,3 +1228,11 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 
 /* Layout 2 section kickers: small caps above each section's lede */
 .case--alt .alt-kicker { margin: 0 0 18px; font-size: 0.625rem; line-height: 18px; }
+
+/* Layout 2 key screens image: on the image column, like the hero */
+.alt-shot { margin-top: clamp(72px, 9vw, 112px); margin-bottom: 0; }
+.alt-shot img { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
+.case--alt .alt-shot + .alt-sec { margin-top: clamp(96px, 12vw, 144px); }
+.case__next span i { font-style: normal; display: inline-block; transition: transform var(--dur-base) var(--ease); }
+.case__next:hover span i { transform: translateX(0.15em); }
+.case__next span i svg { width: 0.7em; height: 0.7em; vertical-align: 0.05em; }

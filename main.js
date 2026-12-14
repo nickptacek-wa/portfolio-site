@@ -362,7 +362,7 @@
       ${resultHTML(s)}
 
       <div class="story-end grid">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
+        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
@@ -399,7 +399,9 @@
           </div>
         </section>
 
-        ${figuresHTML(a.background.stats)}
+        <figure class="alt-shot alt-wide reveal">
+          ${pic({ src: 'images/mobile-screens.webp', alt: 'Four key screens of the app: Home, Calls, Meetings and Messages.', w: 2000, h: 1151 })}
+        </figure>
 
         <section class="alt-sec" aria-label="Process">
           <h3 class="alt-label alt-kicker reveal">Process</h3>
@@ -414,7 +416,7 @@
       ${resultHTML(s, true)}
 
       <div class="alt alt--end">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
+        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
@@ -499,7 +501,7 @@
       </div>
 
       <div class="alt alt--end">
-        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title}</span></button>
+        <button class="case__next" type="button" data-next-case><small>Next case study</small><span>${next.title} <i aria-hidden="true">${ARROW}</i></span></button>
       </div>`;
   }
 
