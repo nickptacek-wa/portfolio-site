@@ -1293,3 +1293,6 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 /* Tighter close to the page: one object space below the next-project link */
 .case--alt .alt--end { padding-bottom: 0; }
 .case--alt .case__body { padding-bottom: var(--space-object); }
+
+/* Down arrow nudges down, matching the scroll it triggers */
+.btn--down:hover .btn__arrow { transform: translateY(3px); }
