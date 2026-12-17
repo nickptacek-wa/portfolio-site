@@ -400,7 +400,7 @@
         </section>
 
         <figure class="alt-shot alt-wide reveal">
-          ${pic({ src: 'images/mobile-screens.webp', alt: 'Four key screens of the app: Home, Calls, Meetings and Messages.', w: 2000, h: 1151 })}
+          ${pic({ src: 'images/mobile-process.webp', alt: 'Key screens of the app: Home, Calls, Meetings, Messages and Records.', w: 2000, h: 1151 })}
         </figure>
 
         <section class="alt-sec" aria-label="Process">
@@ -894,6 +894,7 @@
       setupSprintLine(body);
       setupSprintNav(body);
       setupFigures(body);
+      setupZoom(body);
       $('[data-next-case]', body).addEventListener('click', () => {
         renderCase((caseIndex + 1) % PROJECTS.length);
         dialog.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
@@ -937,6 +938,58 @@
     }
 
     // Key figures: count up from 1 with an ease-out; each digit column slides to its digit
+    // Click an image to see it larger: it grows from where it sits to fill the screen, then
+    // shrinks back on click, Esc or scroll. (Esc is handled by the overlay's cancel handler.)
+    let zoomClose = null;
+    function setupZoom(scope) {
+      $$('.alt-shot img', scope).forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `View larger: ${img.alt}`);
+        const open = () => {
+          if (zoomClose) return;
+          const from = img.getBoundingClientRect();
+          const pad = Math.min(48, innerWidth * 0.04);
+          const ratio = img.naturalWidth / img.naturalHeight || from.width / from.height;
+          let w = innerWidth - 2 * pad, h = w / ratio;
+          if (h > innerHeight - 2 * pad) { h = innerHeight - 2 * pad; w = h * ratio; }
+          const to = { left: (innerWidth - w) / 2, top: (innerHeight - h) / 2, width: w, height: h };
+          // Its own modal dialog, so it sits in the top layer above the case study
+          const layer = document.createElement('dialog');
+          layer.className = 'zoom';
+          layer.innerHTML = `<img src="${img.currentSrc || img.src}" alt="${img.alt}">`;
+          const big = layer.firstElementChild;
+          Object.assign(big.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px` });
+          document.body.appendChild(layer);
+          layer.showModal();
+          img.style.visibility = 'hidden';
+          const delta = (r) => `translate(${r.left - to.left}px, ${r.top - to.top}px) scale(${r.width / to.width})`;
+          const opts = { duration: reduced() ? 0 : 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' };
+          big.animate([{ transform: delta(from) }, { transform: 'none' }], opts);
+          layer.animate([{ opacity: 0 }, { opacity: 1 }], { ...opts, duration: reduced() ? 0 : 320 });
+          const close = () => {
+            if (zoomClose !== close) return;
+            zoomClose = null;
+            const back = img.getBoundingClientRect();
+            const shrink = { ...opts, duration: reduced() ? 0 : 420, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+            layer.animate([{ opacity: 1 }, { opacity: 0 }], shrink);
+            big.animate([{ transform: 'none' }, { transform: delta(back) }], shrink).finished.then(() => {
+              img.style.visibility = '';
+              layer.close();
+              layer.remove();
+              img.focus({ preventScroll: true });
+            });
+          };
+          zoomClose = close;
+          layer.addEventListener('click', close);
+          layer.addEventListener('wheel', close, { passive: true });
+          layer.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+        };
+        img.addEventListener('click', open);
+        img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      });
+    }
+
     function setupFigures(scope) {
       const band = $('[data-figs]', scope);
       if (!band) return;

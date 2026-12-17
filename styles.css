@@ -1277,3 +1277,15 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 .case--alt .alt-lede, .case--alt .alt--result .alt-lede { font-weight: 600; }
 .case--alt .alt-goal h4 { font-weight: 600; }
 @media (min-width: 821px) { .case--alt .sprint { gap: 10px; } }
+
+/* Click-to-enlarge for case study images */
+.alt-shot img { cursor: zoom-in; }
+.alt-shot img:focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+.zoom {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; cursor: zoom-out; outline: none;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.zoom img { position: fixed; display: block; object-fit: contain; border-radius: var(--radius-md); transform-origin: 0 0; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.6); }
+.zoom::backdrop { background: transparent; }
