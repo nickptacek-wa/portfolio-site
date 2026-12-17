@@ -895,13 +895,20 @@
       setupSprintNav(body);
       setupFigures(body);
       setupZoom(body);
+      // Next project: fade this one out, jump to the top unseen, then replay the first-entry animation
       $('[data-next-case]', body).addEventListener('click', () => {
-        renderCase((caseIndex + 1) % PROJECTS.length);
-        dialog.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' });
-        body.classList.remove('is-swapping');
-        void body.offsetWidth;
-        body.classList.add('is-swapping');
-        $('.case__close', dialog).focus({ preventScroll: true });
+        const go = () => {
+          renderCase((caseIndex + 1) % PROJECTS.length);
+          dialog.scrollTop = 0;
+          caseBar.classList.remove('is-scrolled');
+          body.classList.remove('is-leaving', 'is-swapping', 'is-entering');
+          void body.offsetWidth;
+          if (!reduced()) body.classList.add('is-entering');
+          $('.case__close', dialog).focus({ preventScroll: true });
+        };
+        if (reduced()) return go();
+        body.classList.add('is-leaving');
+        setTimeout(go, 260);
       });
     };
 

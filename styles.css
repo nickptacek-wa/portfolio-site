@@ -1297,3 +1297,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 
 /* Down arrow nudges down, matching the scroll it triggers */
 .btn--down:hover .btn__arrow { transform: translateY(3px); }
+
+/* Next project: current one fades out, the next enters like a first open */
+.case__body.is-leaving { opacity: 0; transform: translateY(-8px); transition: opacity 0.24s var(--ease), transform 0.24s var(--ease); }
+.case__body.is-entering { animation: case-in var(--dur-base) var(--ease) both; }
