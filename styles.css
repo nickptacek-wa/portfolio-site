@@ -399,7 +399,7 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   align-items: start;
 }
 .about__media {
-  grid-column: 1 / 6;
+  grid-column: 2 / 6;
   width: 100%; height: auto; margin: 0;
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-lg);
@@ -422,10 +422,10 @@ html.js .cards li:nth-child(even) .card { transition-delay: 0.14s; }
   --skill-pad: 8px;
 }
 .about__title {
-  /* H2, semibold */
-  font: 600 var(--text-h2)/1.1 var(--display);
+  /* H3, semibold */
+  font: 600 var(--text-h3)/1.15 var(--display);
   font-optical-sizing: auto;
-  letter-spacing: var(--track-h2);
+  letter-spacing: var(--track-h3, -0.01em);
   /* Trim the line's extra space so the capitals line up with the top of the photo */
   text-box: trim-both cap alphabetic;
 }
