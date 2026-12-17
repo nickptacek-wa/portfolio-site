@@ -1289,3 +1289,7 @@ html.is-ready.is-intro :is(.contact__links, .contact__note, .form, .about__media
 }
 .zoom img { position: fixed; display: block; object-fit: contain; border-radius: var(--radius-md); transform-origin: 0 0; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.6); }
 .zoom::backdrop { background: transparent; }
+
+/* Tighter close to the page: one object space below the next-project link */
+.case--alt .alt--end { padding-bottom: 0; }
+.case--alt .case__body { padding-bottom: var(--space-object); }

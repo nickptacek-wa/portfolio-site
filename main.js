@@ -400,7 +400,7 @@
         </section>
 
         <figure class="alt-shot alt-wide reveal">
-          ${pic({ src: 'images/mobile-process.webp', alt: 'Key screens of the app: Home, Calls, Meetings, Messages and Records.', w: 2000, h: 1151 })}
+          ${pic({ src: 'images/mobile-process-2.webp', alt: 'Key screens of the app: Home, Calls, Meetings, Messages and Records.', w: 2000, h: 1151 })}
         </figure>
 
         <section class="alt-sec" aria-label="Process">
