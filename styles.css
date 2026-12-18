@@ -322,7 +322,9 @@ html.is-theming, html.is-theming *, html.is-theming *::before, html.is-theming *
   position: relative; isolation: isolate;
   display: grid; justify-items: center; text-align: center;
   overflow-x: clip;
-  padding: clamp(168px, 28vh, 300px) var(--pad) clamp(104px, 16vh, 180px);
+  /* Equal space between the header and the headline, and between the buttons and "Featured work" */
+  --intro-space: clamp(104px, 16vh, 180px);
+  padding: calc(var(--header-h, 64px) + var(--intro-space) - 6px) var(--pad) var(--intro-space);
 }
 .intro__content { display: grid; justify-items: center; }
 /* main.js fades each word (and the buttons) as it reaches the top edge, and back in on the way down */
